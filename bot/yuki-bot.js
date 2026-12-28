@@ -7,22 +7,28 @@ function pinned(u, pin) {
   return new Promise((ok, no) => {
     const s = tls.connect({ host: u.hostname, port: u.port || 443, rejectUnauthorized: false }, () => {
       const cert = s.getPeerCertificate().raw, key = cert && new crypto.X509Certificate(cert).publicKey.export({ type: 'spki', format: 'der' });
-      if (key && crypto.createHash('sha256').update(key).digest('base64url') === pin) ok(s); else { s.destroy(); no(new Error("The server's key does not match the address. Copy the address again.")); }
+      if (key && crypto.createHash('sha256').update(key).digest('base64url') === pin) { s.setTimeout(0); s.removeAllListeners('timeout'); ok(s); } else { s.destroy(); no(new Error("The server's key does not match the address. Copy the address again.")); }
     });
     s.setTimeout(15000, () => s.destroy(new Error('The server does not answer'))); s.on('error', no);
   });
 }
 
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
 class YukiBot {
-  constructor({ token, server }) {
+  /** parallel: how many chats are answered at the same time. Messages of one chat always go one after the other. */
+  constructor({ token, server, parallel = 50 }) {
     if (!token || !server) throw new Error('A bot needs a token and the server address');
-    const [address, pin] = server.trim().split('#'); this.base = `${address.replace(/\/+$/, '')}/bot${token}/`; this.pin = pin; this.commands = new Map(); this.running = false;
+    const [address, pin] = server.trim().split('#'); this.base = `${address.replace(/\/+$/, '')}/bot${token}/`; this.pin = pin; this.commands = new Map(); this.running = false; this.parallel = Math.max(1, parallel); this.chats = new Map(); this.busy = 0; this.line = []; this.hold = 0;
+    // connections stay open for the next request, which saves time on every answer
+    this.agent = pin ? new http.Agent({ keepAlive: true }) : new (address.startsWith('https:') ? https : http).Agent({ keepAlive: true });
+    if (pin) this.agent.createConnection = (_, done) => { pinned(new URL(this.base), pin).then((s) => done(null, s), done); };
     this.messageHandler = this.buttonHandler = this.joinHandler = this.leaveHandler = async () => {}; this.errorHandler = (e) => console.error('Bot error:', e.message);
   }
   async get(filePath) {
-    const u = new URL(this.base.replace(/\/bot(?=[^/]*\/$)/, '/file/bot') + filePath), socket = this.pin ? await pinned(u, this.pin) : null;
+    const u = new URL(this.base.replace(/\/bot(?=[^/]*\/$)/, '/file/bot') + filePath);
     return new Promise((ok, no) => {
-      const r = (u.protocol === 'https:' && !socket ? https : http).get(u, { protocol: undefined, ...(socket ? { protocol: 'http:', agent: false, createConnection: () => socket, headers: { connection: 'close' } } : {}) }, (res) => {
+      const r = (u.protocol === 'https:' && !this.pin ? https : http).get(u, { agent: this.agent, ...(this.pin ? { protocol: 'http:' } : {}) }, (res) => {
         if (res.statusCode === 302) { res.resume(); return https.get(res.headers.location, (x) => collect(x)).on('error', no); } collect(res);
         function collect(x) { const b = []; x.on('data', (d) => b.push(d)); x.on('end', () => (x.statusCode === 200 ? ok(Buffer.concat(b)) : no(new Error(`The file could not be loaded (${x.statusCode})`)))); x.on('error', no); }
       }); r.setTimeout(70000, () => r.destroy(new Error('The server does not answer'))); r.on('error', no);
@@ -36,11 +42,21 @@ class YukiBot {
       for (const [k, v] of Object.entries(params)) if (v != null) { const f = Buffer.isBuffer(v); parts.push(`--${line}\r\nContent-Disposition: form-data; name="${k}"${f ? `; filename="${(v.fileName || 'file').replace(/["\r\n]/g, '_')}"\r\nContent-Type: application/octet-stream` : ''}\r\n\r\n`, f ? v : typeof v === 'object' ? JSON.stringify(v) : String(v), '\r\n'); }
       body = Buffer.concat([...parts, `--${line}--\r\n`].map((x) => Buffer.from(x))); headers['content-type'] = `multipart/form-data; boundary=${line}`;
     } else { body = Buffer.from(JSON.stringify(params)); headers['content-type'] = 'application/json'; }
-    headers['content-length'] = body.length; if (this.pin) headers.connection = 'close';
-    const socket = this.pin ? await pinned(u, this.pin) : null;
+    headers['content-length'] = body.length;
+    for (let tries = 1; ; tries++) {
+      while (this.hold > Date.now()) await pause(this.hold - Date.now());
+      try { return await this.ask(u, headers, body); }
+      catch (e) {
+        if (e.stale && tries < 10) continue; // the server had just closed this connection, so nothing arrived
+        if (e.code !== 429 || !(e.wait <= 30) || tries >= 10) throw e; // too many requests: wait as long as the server says, then send it again
+        this.hold = Math.max(this.hold, Date.now() + e.wait * 1000);
+      }
+    }
+  }
+  async ask(u, headers, body) {
     const text = await new Promise((ok, no) => {
-      const r = (u.protocol === 'https:' && !socket ? https : http).request(u, { method: 'POST', headers, protocol: undefined, ...(socket ? { protocol: 'http:', agent: false, createConnection: () => socket } : {}) }, (res) => { const b = []; res.on('data', (d) => b.push(d)); res.on('end', () => ok(Buffer.concat(b).toString())); res.on('error', no); });
-      r.setTimeout(70000, () => r.destroy(new Error('The server does not answer'))); r.on('error', no); r.end(body);
+      const r = (u.protocol === 'https:' && !this.pin ? https : http).request(u, { method: 'POST', headers, agent: this.agent, ...(this.pin ? { protocol: 'http:' } : {}) }, (res) => { const b = []; res.on('data', (d) => b.push(d)); res.on('end', () => ok(Buffer.concat(b).toString())); res.on('error', no); });
+      r.setTimeout(70000, () => r.destroy(new Error('The server does not answer'))); r.on('error', (e) => no(r.reusedSocket && e.code === 'ECONNRESET' ? Object.assign(e, { stale: true }) : e)); r.end(body);
     });
     let a; try { a = JSON.parse(text); } catch { throw new Error(`The server did not answer like a Yuki server (${text.slice(0, 80)})`); }
     if (!a.ok) throw Object.assign(new Error(a.description), { code: a.error_code, wait: a.parameters?.retry_after });
@@ -96,13 +112,26 @@ class YukiBot {
       }
     } catch (e) { this.errorHandler(e); }
   }
+  /** Answers many chats at once, but the messages of one chat in their order */
+  take(update) {
+    const id = (update.message || update.callback_query?.message)?.chat?.id ?? 0, l = this.chats.get(id);
+    if (l) return void l.push(update); this.chats.set(id, [update]); this.line.push(id); this.next();
+  }
+  next() {
+    while (this.busy < this.parallel && this.line.length) {
+      const id = this.line.shift(), l = this.chats.get(id); this.busy++;
+      this.handle(l[0]).finally(() => { this.busy--; l.shift(); if (l.length) this.line.push(id); else this.chats.delete(id); this.next(); });
+    }
+  }
   async start() {
     this.running = true; let offset = 0; const me = await this.call('getMe'); console.log(`@${me.username} is running`);
     while (this.running) {
-      try { for (const u of await this.call('getUpdates', { offset, timeout: 30 })) { offset = u.update_id + 1; await this.handle(u); } }
+      try { for (const u of await this.call('getUpdates', { offset, timeout: 30 })) { offset = u.update_id + 1; this.take(u); } while (this.line.length) await pause(20); }
       catch (e) { if (e.code === 401) throw e; this.errorHandler(e); await new Promise((r) => setTimeout(r, (e.wait || 3) * 1000)); }
     }
+    while (this.chats.size) await pause(20); this.agent.destroy();
   }
+  /** Takes no new messages and finishes the ones it has */
   stop() { this.running = false; }
 }
 module.exports = YukiBot;

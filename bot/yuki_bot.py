@@ -1,5 +1,6 @@
 """A small library for Yuki bots. One file, no installs, Python 3.8 or newer. Guide: README.md"""
-import base64, hashlib, http.client, json, os, re, secrets, ssl, time
+import base64, collections, hashlib, http.client, json, os, re, secrets, ssl, threading, time
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 class BotError(Exception):
@@ -21,7 +22,9 @@ class Message(dict):
     def reply(self, text, **more): return self.bot.send(self["chat"]["id"], text, **more)
 
 class YukiBot:
-    def __init__(self, token, server):
+    def __init__(self, token, server, parallel=16):
+        """parallel: how many chats are answered at the same time, each in its own thread. Messages of one chat always go one after the other."""
+        self.parallel, self.hold, self.chats, self.lock, self.pool = max(1, parallel), 0, {}, threading.Lock(), None
         address, _, self.pin = server.strip().partition("#"); self.url = urlsplit(address.rstrip("/")); self.path = f"{self.url.path}/bot{token}/"
         self.commands, self.on_message, self.on_button, self.running = {}, lambda m: None, lambda data, query: None, False
         self.on_join = self.on_leave = lambda user, msg: None
@@ -48,10 +51,17 @@ class YukiBot:
                 body += f'--{line}\r\nContent-Disposition: form-data; name="{k}"{head}\r\n\r\n'.encode() + (v if f else (json.dumps(v) if isinstance(v, (dict, list)) else str(v)).encode()) + b"\r\n"
             body += f"--{line}--\r\n".encode(); kind = f"multipart/form-data; boundary={line}"
         else: body, kind = json.dumps(params).encode(), "application/json"
+        for tries in range(1, 11):
+            while self.hold > time.monotonic(): time.sleep(max(0, self.hold - time.monotonic()))
+            try: return self._ask(method, body, kind)
+            except BotError as e: # too many requests: wait as long as the server says, then send it again
+                if e.code != 429 or not e.wait or e.wait > 30 or tries == 10: raise
+                self.hold = max(self.hold, time.monotonic() + e.wait)
+    def _ask(self, method, body, kind):
         c = self._connect()
         try: c.request("POST", self.path + method, body, {"Content-Type": kind}); a = json.loads(c.getresponse().read())
         finally: c.close()
-        if not a.get("ok"): raise BotError(a.get("description"), a.get("error_code"), a.get("parameters", {}).get("retry_after", 3))
+        if not a.get("ok"): raise BotError(a.get("description"), a.get("error_code"), a.get("parameters", {}).get("retry_after", 0))
         return a["result"]
     def send(self, chat_id, text, **more): return self.call("sendMessage", chat_id=chat_id, text=text, **more)
 
@@ -100,15 +110,28 @@ class YukiBot:
             if "new_chat_members" in m or "left_chat_member" in m: return
             c = re.match(r"/(\w+)(?:@\w+)?(?:\s+(.*))?$", m.text, re.S); run = c and self.commands.get(c[1].lower())
             run(m, c[2] or "") if run else self.on_message(m)
+    def _take(self, update):
+        """Answers many chats at once, but the messages of one chat in their order"""
+        chat = ((update.get("message") or (update.get("callback_query") or {}).get("message") or {}).get("chat") or {}).get("id", 0)
+        with self.lock:
+            if chat in self.chats: self.chats[chat].append(update); return
+            self.chats[chat] = collections.deque([update])
+        self.pool.submit(self._work, chat)
+    def _work(self, chat):
+        try: self.handle(self.chats[chat][0])
+        except Exception as e: print("Bot error:", e, flush=True)
+        with self.lock:
+            self.chats[chat].popleft()
+            if not self.chats[chat]: del self.chats[chat]; return
+        self.pool.submit(self._work, chat) # the others get their turn first
     def start(self):
-        self.running, offset = True, 0; print(f"@{self.call('getMe')['username']} is running", flush=True)
+        self.pool = ThreadPoolExecutor(self.parallel); self.running, offset = True, 0; print(f"@{self.call('getMe')['username']} is running", flush=True)
         while self.running:
             try:
                 for u in self.call("getUpdates", offset=offset, timeout=30):
-                    offset = u["update_id"] + 1
-                    try: self.handle(u)
-                    except Exception as e: print("Bot error:", e, flush=True)
+                    offset = u["update_id"] + 1; self._take(u)
+                while len(self.chats) > self.parallel: time.sleep(.02)
             except BotError as e:
                 if e.code == 401: raise
-                print("Bot error:", e, flush=True); time.sleep(e.wait)
+                print("Bot error:", e, flush=True); time.sleep(e.wait or 3)
             except (OSError, ValueError, http.client.HTTPException) as e: print("Bot error:", e, flush=True); time.sleep(3)

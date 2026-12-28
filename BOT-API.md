@@ -221,6 +221,18 @@ bot.call('setMyCommands', { commands: [
 
 The bot answers only while your program runs. Any computer, VPS or bot host works. Your program connects to Yuki, so you do not need to open a port. On a Linux server, `pm2 start bot.js` keeps it running.
 
+**Many people at once:** the libraries answer different chats at the same time, and the messages of one chat in their order. One slow answer does not hold up the others. Change how many with `parallel`: Node.js starts with 50 chats, Python with 16.
+
+```js
+const bot = new YukiBot({ token: 'YOUR-TOKEN', server: 'https://YOUR-SERVER#KEY', parallel: 100 });
+```
+
+```python
+bot = YukiBot("YOUR-TOKEN", "https://YOUR-SERVER#KEY", parallel=32)
+```
+
+In Python every chat runs in its own thread. If your bot uses something that must stay in one thread, such as one shared `sqlite3` connection, open it inside the function or use `parallel=1`.
+
 ## 8. Any language
 
 Send a request to this address. Parameters can be JSON, a form, or multipart for files:
@@ -324,7 +336,7 @@ Not available: payments, inline mode, custom keyboards under the text field, inv
 
 ## 13. Limits
 
-- About 30 requests per second. On error 429, wait `retry_after` seconds.
+- About 100 requests per second (`botRequestsPerSecond` in `config.json` of the server). On error 429, wait `retry_after` seconds and send it again. The two libraries do this by themselves.
 - Text up to 4096 characters, captions up to 1024.
 - Videos and voice messages are deleted from the server and files after 10 minutes.
 - Public bots appear in the bot list after the Yuki team approved them.
