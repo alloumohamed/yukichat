@@ -1,1 +1,1 @@
-url of server where api hosted well set here after u make it
+http://38.135.179.15:10212
