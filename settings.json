@@ -1,0 +1,9 @@
+{
+  "announcement": "",
+  "minVersion": 1,
+  "updateUrl": "",
+  "features": { "feed": true, "stories": true, "bots": true, "groups": true, "explore": true, "polls": true, "location": true, "stickers": true, "themes": true, "streaks": true, "ownStickers": true },
+  "tabs": ["chats", "people", "feed", "notifications", "menu"],
+  "theme": { "primary": "#0865FE", "bubbleTop": "#0F6BFF", "bubbleBottom": "#4061FF" },
+  "texts": { "app.logo": "yuki", "chats.search": "Search Yuki" }
+}
