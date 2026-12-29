@@ -73,6 +73,64 @@ def echo(msg):
 bot.start()
 ```
 
+## Buttons and links
+
+Buttons sit under a message, like in Telegram. They come in `reply_markup` as `inline_keyboard`: a list of rows, and each row is a list of buttons.
+
+**A button that opens a link** has `url`. One tap opens the page, and your bot has nothing to do:
+
+```js
+bot.command('links', (msg) => msg.reply('Where to?', {
+  reply_markup: { inline_keyboard: [
+    [{ text: 'Open website', url: 'https://example.com' }],
+    [{ text: 'Email us', url: 'mailto:hello@example.com' }, { text: 'My profile', url: 'yuki://user/kai' }],
+  ] },
+}));
+```
+
+```python
+@bot.command("links")
+def links(msg, args):
+    msg.reply("Where to?", reply_markup={"inline_keyboard": [
+        [{"text": "Open website", "url": "https://example.com"}],
+        [{"text": "Email us", "url": "mailto:hello@example.com"}, {"text": "My profile", "url": "yuki://user/kai"}],
+    ]})
+```
+
+Without a library:
+
+```
+curl -H "Content-Type: application/json" -d '{"chat_id":5,"text":"Where to?","reply_markup":{"inline_keyboard":[[{"text":"Open website","url":"https://example.com"}]]}}' "https://YOUR-SERVER/bot<token>/sendMessage"
+```
+
+These links work in `url`:
+
+- `https://example.com/page` or `http://example.com/page`: opens in the browser, or in the app that belongs to the page
+- `example.com`: the same as `https://example.com`
+- `yuki://user/kai`: the profile of @kai in Yuki. `tg://user?id=5` opens a profile by its id
+- `yuki://post/12` and `yuki://join/CODE`: a post, or an invite to a group
+- `mailto:hello@example.com` and `tel:+123456789`: starts an email, or fills in a phone number
+
+Other links are refused with `inline keyboard button URL '...' is invalid`. A link can have up to 2048 characters. Buttons with a link show a small arrow, and holding one copies the link.
+
+**A button that tells your bot something** has `callback_data`, up to 64 bytes. The tap arrives as `callback_query`, and `bot.onButton` gets it:
+
+```js
+bot.command('menu', (msg) => msg.reply('Hungry?', {
+  reply_markup: { inline_keyboard: [
+    [{ text: 'Yes', callback_data: 'yes' }, { text: 'No', callback_data: 'no' }],
+    [{ text: 'See the menu', url: 'https://example.com/menu' }],
+  ] },
+}));
+bot.onButton((data) => (data === 'yes' ? 'Coming up!' : 'Maybe later'));
+```
+
+- A button has either `url` or `callback_data`, not both. A tap on a link button does not reach your bot.
+- Up to 20 rows, and up to 8 buttons in a row. Two or three in a row are easy to read.
+- `web_app` and `login_url` from Telegram bots open their `url` as a normal link.
+- Change the buttons later with `editMessageReplyMarkup`. Without `reply_markup` they disappear.
+- Links in the text can be tapped too: just write `https://example.com`. With `parse_mode`, `<a href="https://example.com">Website</a>` and `[Website](https://example.com)` become `Website: https://example.com`.
+
 ## 3. Send photos, videos, music and files
 
 Give each one a file from your disk, an https link, or the `file_id` of something you already sent or got.
@@ -317,7 +375,7 @@ All of them need `chat_id`, and can have `reply_markup` and `reply_parameters` l
 - `setWebhook`: `url`, `secret_token`, `drop_pending_updates`
 - `deleteWebhook`, `getWebhookInfo`
 
-**Buttons:** `reply_markup` with `inline_keyboard`, a list of rows. A button has `text` and either `callback_data` (up to 64 bytes) or `url`.
+**Buttons:** `reply_markup` with `inline_keyboard`, a list of rows. A button has `text` and either `callback_data` (up to 64 bytes) or `url`. More under "Buttons and links".
 
 ## 11. Telegram libraries
 
@@ -331,6 +389,8 @@ Not available: payments, inline mode, custom keyboards under the text field, inv
 - `bot can't initiate conversation with a user`: the person has to open the bot and tap Start first
 - `not enough rights`: make the bot an admin in the group
 - `there is no photo in the request`: the file, link or `file_id` is missing
+- `inline keyboard button URL '...' is invalid`: write the whole link, like `https://example.com/page`
+- A link button does nothing: update the app. Before Yuki 1.9.4 it opened only `https://` links
 - `terminated by other getUpdates request`: the program runs twice
 - The bot is quiet in a group: people have to write a command or mention it, or you make it an admin
 
