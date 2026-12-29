@@ -281,7 +281,7 @@ In channels (`chat.type` is `channel`) only admins write, so a bot has to be an 
 - `sendPhoto`: `photo`, `caption`
 - `sendVideo`: `video`, `caption`, `duration`, `width`, `height`
 - `sendAnimation`: `animation`, a GIF or a video
-- `sendAudio`: `audio`, `caption`, `duration` in seconds. Leave it out and the server reads it from the file
+- `sendAudio`: `audio`, `caption`, `duration` in seconds. Leave it out and the server reads it from the file. The app shows the caption under the sound, and people can save the sound to their phone
 - `sendVoice`: `voice`, `caption`, `duration`
 - `sendDocument`: `document`, `caption`
 - `sendMediaGroup`: `media`, a list of 2 to 10 like `[{"type":"photo","media":"attach://one"}]`. The file is then in the field `one`
