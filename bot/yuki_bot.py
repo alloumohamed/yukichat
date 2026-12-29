@@ -15,11 +15,45 @@ class File(bytes):
         with open(path, "rb") as f: x = cls(f.read())
         x.name = os.path.basename(path); return x
 
+def btn(text, data=None, style=None):
+    """A button that tells your bot something: btn("Next", "page:2"). style: "primary" (blue), "success" (green) or "danger" (red)"""
+    return {"text": text, "callback_data": str(text if data is None else data), **({"style": style} if style else {})}
+def link(text, url, style=None): return {"text": text, "url": url, **({"style": style} if style else {})}
+def copy(text, what, style=None): return {"text": text, "copy_text": {"text": str(what)}, **({"style": style} if style else {})}
+def pager(name, page, count):
+    """One row to go through pages, counted from 0: pager("shop", 1, 5) sends shop:0 and shop:2"""
+    return ([btn("‹", f"{name}:{page - 1}")] if page > 0 else []) + [btn(f"{page + 1} / {count}", f"{name}:{page}")] + ([btn("›", f"{name}:{page + 1}")] if page < count - 1 else [])
+def _long(p):
+    """Short words for what is used most: buttons, keyboard, silent, markdown, html"""
+    p = dict(p); b = p.pop("buttons", None); silent, md, html = p.pop("silent", False), p.pop("markdown", False), p.pop("html", False)
+    if b is not None: p["reply_markup"] = {"inline_keyboard": b}
+    if "keyboard" in p:
+        k = p.pop("keyboard"); d = k if isinstance(k, dict) else {"rows": k}
+        p["reply_markup"] = {"keyboard": d["rows"], "one_time_keyboard": d.get("once", False), "input_field_placeholder": d.get("hint", "")} if k else {"remove_keyboard": True}
+    if silent: p["disable_notification"] = True
+    if md: p["parse_mode"] = "MarkdownV2"
+    if html: p["parse_mode"] = "HTML"
+    return p
+
 class Message(dict):
     def __init__(self, data, bot): super().__init__(data); self.bot = bot
     @property
     def text(self): return self.get("text", "")
-    def reply(self, text, **more): return self.bot.send(self["chat"]["id"], text, **more)
+    @property
+    def for_me(self):
+        """False when people talk to each other in a group"""
+        if self["chat"]["type"] == "private": return True
+        me = self.bot.who(); return self.get("reply_to_message", {}).get("from", {}).get("id") == me["id"] or bool(re.search(r"(^|[^\w@.])@" + re.escape(me["username"]) + r"(?![\w]|\.\w)", self.text or self.get("caption", ""), re.I))
+    def reply(self, text, buttons=None, **more): return self.bot.send(self["chat"]["id"], text, buttons=buttons, **more)
+
+class Tap(dict):
+    """A tap on a button, with what you can do with its message"""
+    def __init__(self, data, bot): super().__init__(data); self.bot, self.chat, self.id = bot, data["message"]["chat"]["id"], data["message"]["message_id"]
+    def edit(self, text, buttons=None, **more): return self.bot.edit(self.chat, self.id, text, buttons=buttons, **more)
+    def buttons(self, rows): return self.bot.edit_buttons(self.chat, self.id, rows)
+    def media(self, buttons=None, **what): return self.bot.edit_media(self.chat, self.id, buttons=buttons, **what)
+    def reply(self, text, buttons=None, **more): return self.bot.send(self.chat, text, buttons=buttons, **more)
+    def delete(self): return self.bot.delete(self.chat, self.id)
 
 class YukiBot:
     def __init__(self, token, server, parallel=16):
@@ -27,7 +61,7 @@ class YukiBot:
         self.parallel, self.hold, self.chats, self.lock, self.pool = max(1, parallel), 0, {}, threading.Lock(), None
         address, _, self.pin = server.strip().partition("#"); self.url = urlsplit(address.rstrip("/")); self.path = f"{self.url.path}/bot{token}/"
         self.commands, self.on_message, self.on_button, self.running = {}, lambda m: None, lambda data, query: None, False
-        self.on_join = self.on_leave = lambda user, msg: None
+        self.on_join = self.on_leave = lambda user, msg: None; self.taps, self.events, self.me = {}, {}, None
 
     def _connect(self):
         host, port = self.url.hostname, self.url.port
@@ -43,7 +77,7 @@ class YukiBot:
 
     def call(self, method, **params):
         """Calls any method of the API. Bytes in the parameters are sent as a file."""
-        params = {k: v for k, v in params.items() if v is not None}
+        params = {k: v for k, v in _long(params if "keyboard" in params else {k: v for k, v in params.items() if v is not None}).items() if v is not None}
         if any(isinstance(v, bytes) for v in params.values()):
             line, body = "yuki" + secrets.token_hex(12), b""
             for k, v in params.items():
@@ -82,12 +116,34 @@ class YukiBot:
             if isinstance(v, bytes): files[f"file{i}"] = v; v = f"attach://file{i}"
             media.append({"type": kind, "media": v, "caption": x.get("caption", "")})
         return self.call("sendMediaGroup", chat_id=chat_id, media=media, **files)
-    def edit(self, chat_id, message_id, text, **more): return self.call("editMessageText", chat_id=chat_id, message_id=message_id, text=text, **more)
+    def _change(self, method, **p):
+        try: return self.call(method, **p)
+        except BotError as e:
+            if "not modified" not in str(e): raise # nothing changed, so there is nothing to do
+    def edit(self, chat_id, message_id, text, buttons=None, **more):
+        """Changes a message. Give the buttons again, or they disappear: edit(chat_id, message_id, "Page 2", [[btn("Back", "page:1")]])"""
+        return self._change("editMessageText", chat_id=chat_id, message_id=message_id, text=text, buttons=buttons, **more)
+    def edit_buttons(self, chat_id, message_id, buttons):
+        """Changes only the buttons. The message does not get the word "edited"."""
+        return self._change("editMessageReplyMarkup", chat_id=chat_id, message_id=message_id, buttons=buttons or [])
+    def edit_media(self, chat_id, message_id, buttons=None, caption=None, **what):
+        """Another photo, video, audio or document in the same message: edit_media(chat_id, message_id, photo=file, caption="Hi")"""
+        extra = _long({k: what.pop(k) for k in ("markdown", "html") if k in what}); kind, v = next(iter(what.items())); f = isinstance(v, bytes)
+        return self._change("editMessageMedia", chat_id=chat_id, message_id=message_id, media={"type": kind, "media": "attach://new" if f else v, "caption": caption or "", **extra}, buttons=buttons, **({"new": v} if f else {}))
     def delete(self, chat_id, message_id): return self.call("deleteMessage", chat_id=chat_id, message_id=message_id)
     def react(self, chat_id, message_id, emoji): return self.call("setMessageReaction", chat_id=chat_id, message_id=message_id, reaction=[{"type": "emoji", "emoji": emoji}] if emoji else [])
     def kick(self, chat_id, user_id):
         """Removes someone from a group. The bot must be a group admin."""
         return self.call("banChatMember", chat_id=chat_id, user_id=user_id)
+    def add(self, chat_id, user_id):
+        """Adds someone who has written to the bot. The bot must be a group admin."""
+        return self.call("addChatMember", chat_id=chat_id, user_id=user_id)
+    def invite_link(self, chat_id):
+        """A link that lets people join the group. The bot must be a group admin."""
+        return self.call("exportChatInviteLink", chat_id=chat_id)
+    def who(self):
+        if not self.me: self.me = self.call("getMe")
+        return self.me
     def promote(self, chat_id, user_id, admin=True): return self.call("promoteChatMember", chat_id=chat_id, user_id=user_id, can_manage_chat=admin)
     def is_admin(self, chat_id, user_id): return self.call("getChatMember", chat_id=chat_id, user_id=user_id)["status"] in ("creator", "administrator")
 
@@ -98,21 +154,36 @@ class YukiBot:
     def join(self, f): self.on_join = f; return f
     def leave(self, f): self.on_leave = f; return f
     def button(self, f): self.on_button = f; return f
+    def tap(self, name):
+        """Taps on buttons whose data starts with a name: @bot.tap("page") gets (tap, "2") for "page:2" """
+        def add(f): self.taps[name] = f; return f
+        return add
+    def on(self, kind):
+        """Everything else that happens: @bot.on("message_reaction"), also edited_message, poll_answer and my_chat_member"""
+        def add(f): self.events[kind] = f; return f
+        return add
 
     def handle(self, update):
         q, m = update.get("callback_query"), update.get("message")
         if q:
-            text = self.on_button(q.get("data"), q); self.call("answerCallbackQuery", callback_query_id=q["id"], text=text if isinstance(text, str) else None)
+            text, tap = None, Tap(q, self); name, _, value = q.get("data", "").partition(":")
+            try: text = self.taps[name](tap, value) if name in self.taps else self.on_button(q.get("data"), tap)
+            finally: # the circle on the button stops, also after an error
+                try: self.call("answerCallbackQuery", callback_query_id=q["id"], text=text if isinstance(text, str) else None)
+                except BotError: pass
         elif m:
             m = Message(m, self)
             for u in m.get("new_chat_members", []): self.on_join(u, m)
             if "left_chat_member" in m: self.on_leave(m["left_chat_member"], m)
             if "new_chat_members" in m or "left_chat_member" in m: return
-            c = re.match(r"/(\w+)(?:@\w+)?(?:\s+(.*))?$", m.text, re.S); run = c and self.commands.get(c[1].lower())
+            c = re.match(r"/(\w+)(?:@[\w.]+)?(?:\s+(.*))?$", m.text, re.S); run = c and self.commands.get(c[1].lower())
             run(m, c[2] or "") if run else self.on_message(m)
+        else:
+            for kind, run in self.events.items():
+                if kind in update: run(update[kind])
     def _take(self, update):
         """Answers many chats at once, but the messages of one chat in their order"""
-        chat = ((update.get("message") or (update.get("callback_query") or {}).get("message") or {}).get("chat") or {}).get("id", 0)
+        chat = ((update.get("message") or update.get("edited_message") or update.get("message_reaction") or update.get("my_chat_member") or (update.get("callback_query") or {}).get("message") or {}).get("chat") or {}).get("id", 0)
         with self.lock:
             if chat in self.chats: self.chats[chat].append(update); return
             self.chats[chat] = collections.deque([update])
@@ -125,7 +196,7 @@ class YukiBot:
             if not self.chats[chat]: del self.chats[chat]; return
         self.pool.submit(self._work, chat) # the others get their turn first
     def start(self):
-        self.pool = ThreadPoolExecutor(self.parallel); self.running, offset = True, 0; print(f"@{self.call('getMe')['username']} is running", flush=True)
+        self.pool = ThreadPoolExecutor(self.parallel); self.running, offset = True, 0; print(f"@{self.who()['username']} is running", flush=True)
         while self.running:
             try:
                 for u in self.call("getUpdates", offset=offset, timeout=30):

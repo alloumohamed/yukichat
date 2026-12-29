@@ -13,13 +13,29 @@ function pinned(u, pin) {
   });
 }
 
+// ---- Buttons ----
+/** A button that tells your bot something: btn('Next', 'page:2'). style: 'primary' (blue), 'success' (green) or 'danger' (red) */
+const btn = (text, data = text, style) => ({ text, callback_data: String(data), ...(style ? { style } : {}) });
+/** A button that opens a link, and one that copies a text */
+const link = (text, url, style) => ({ text, url, ...(style ? { style } : {}) }), copy = (text, what, style) => ({ text, copy_text: { text: String(what) }, ...(style ? { style } : {}) });
+/** One row to go through pages, counted from 0: pager('shop', 1, 5) sends shop:0 and shop:2 */
+const pager = (name, page, count) => [...(page > 0 ? [btn('‹', `${name}:${page - 1}`)] : []), btn(`${page + 1} / ${count}`, `${name}:${page}`), ...(page < count - 1 ? [btn('›', `${name}:${page + 1}`)] : [])];
+/** Short words for what is used most: buttons, keyboard, silent, markdown, html */
+function long({ buttons, keyboard, silent, markdown, html, ...p }) {
+  if (buttons) p.reply_markup = { inline_keyboard: buttons };
+  if (keyboard !== undefined) p.reply_markup = keyboard ? { keyboard: Array.isArray(keyboard) ? keyboard : keyboard.rows, one_time_keyboard: !!keyboard.once, input_field_placeholder: keyboard.hint } : { remove_keyboard: true };
+  if (silent) p.disable_notification = true; if (markdown) p.parse_mode = 'MarkdownV2'; if (html) p.parse_mode = 'HTML'; return p;
+}
+const extra = (x) => (Array.isArray(x) ? { buttons: x } : x || {}); // a list alone means buttons
+const same = (e) => { if (!/not modified/.test(e.message)) throw e; return null; }; // nothing changed, so there is nothing to do
+
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 class YukiBot {
   /** parallel: how many chats are answered at the same time. Messages of one chat always go one after the other. */
   constructor({ token, server, parallel = 50 }) {
     if (!token || !server) throw new Error('A bot needs a token and the server address');
-    const [address, pin] = server.trim().split('#'); this.base = `${address.replace(/\/+$/, '')}/bot${token}/`; this.pin = pin; this.commands = new Map(); this.running = false; this.parallel = Math.max(1, parallel); this.chats = new Map(); this.busy = 0; this.line = []; this.hold = 0;
+    const [address, pin] = server.trim().split('#'); this.base = `${address.replace(/\/+$/, '')}/bot${token}/`; this.pin = pin; this.commands = new Map(); this.running = false; this.parallel = Math.max(1, parallel); this.chats = new Map(); this.busy = 0; this.line = []; this.hold = 0; this.taps = new Map(); this.events = new Map();
     // connections stay open for the next request, which saves time on every answer
     this.agent = pin ? new http.Agent({ keepAlive: true }) : new (address.startsWith('https:') ? https : http).Agent({ keepAlive: true });
     if (pin) this.agent.createConnection = (_, done) => { pinned(new URL(this.base), pin).then((s) => done(null, s), done); };
@@ -36,6 +52,7 @@ class YukiBot {
   }
   /** Calls any method of the API. A Buffer in the parameters is sent as a file. */
   async call(method, params = {}) {
+    params = long(params);
     const u = new URL(this.base + method), headers = {}; let body; const file = Object.values(params).some(Buffer.isBuffer);
     if (file) {
       const line = `yuki${crypto.randomBytes(12).toString('hex')}`, parts = [];
@@ -62,7 +79,7 @@ class YukiBot {
     if (!a.ok) throw Object.assign(new Error(a.description), { code: a.error_code, wait: a.parameters?.retry_after });
     return a.result;
   }
-  send(chatId, text, more = {}) { return this.call('sendMessage', { chat_id: chatId, text, ...more }); }
+  send(chatId, text, more = {}) { return this.call('sendMessage', { chat_id: chatId, text, ...extra(more) }); }
   /** A file from your disk: bot.sendPhoto(chatId, YukiBot.file('cat.jpg')) */
   static file(name) { return Object.assign(fs.readFileSync(name), { fileName: path.basename(name) }); }
   // Each takes YukiBot.file('...'), an https link or a file_id, and { caption } if you like
@@ -79,11 +96,23 @@ class YukiBot {
     const files = {}, media = list.map(({ caption, ...x }, i) => { const [type, v] = Object.entries(x)[0]; if (Buffer.isBuffer(v)) files[`file${i}`] = v; return { type, media: Buffer.isBuffer(v) ? `attach://file${i}` : v, caption }; });
     return this.call('sendMediaGroup', { chat_id: chatId, media, ...files });
   }
-  edit(chatId, messageId, text, more = {}) { return this.call('editMessageText', { chat_id: chatId, message_id: messageId, text, ...more }); }
+  /** Changes a message. Give the buttons again, or they disappear: edit(chatId, messageId, 'Page 2', [[btn('Back', 'page:1')]]) */
+  edit(chatId, messageId, text, more = {}) { return this.call('editMessageText', { chat_id: chatId, message_id: messageId, text, ...extra(more) }).catch(same); }
+  /** Changes only the buttons. The message does not get the word "edited". */
+  editButtons(chatId, messageId, buttons = []) { return this.call('editMessageReplyMarkup', { chat_id: chatId, message_id: messageId, buttons }).catch(same); }
+  /** Another photo, video, sound or file in the same message: editMedia(chatId, messageId, { photo: file, caption: 'Hi' }, buttons) */
+  editMedia(chatId, messageId, { caption, markdown, html, ...x }, more = {}) {
+    const [type, v] = Object.entries(x)[0], f = Buffer.isBuffer(v), { parse_mode } = long({ markdown, html });
+    return this.call('editMessageMedia', { chat_id: chatId, message_id: messageId, media: { type, media: f ? 'attach://new' : v, caption, parse_mode }, ...(f ? { new: v } : {}), ...extra(more) }).catch(same);
+  }
   delete(chatId, messageId) { return this.call('deleteMessage', { chat_id: chatId, message_id: messageId }); }
   react(chatId, messageId, emoji) { return this.call('setMessageReaction', { chat_id: chatId, message_id: messageId, reaction: emoji ? [{ type: 'emoji', emoji }] : [] }); }
   /** Removes someone from a group. The bot must be a group admin. */
   kick(chatId, userId) { return this.call('banChatMember', { chat_id: chatId, user_id: userId }); }
+  /** Adds someone who has written to the bot. The bot must be a group admin. */
+  add(chatId, userId) { return this.call('addChatMember', { chat_id: chatId, user_id: userId }); }
+  /** A link that lets people join the group. The bot must be a group admin. */
+  inviteLink(chatId) { return this.call('exportChatInviteLink', { chat_id: chatId }); }
   promote(chatId, userId, admin = true) { return this.call('promoteChatMember', { chat_id: chatId, user_id: userId, can_manage_chat: admin }); }
   async isAdmin(chatId, userId) { return ['creator', 'administrator'].includes((await this.call('getChatMember', { chat_id: chatId, user_id: userId })).status); }
   /** Downloads a file that someone sent: await bot.download(msg.photo[0].file_id) gives a Buffer */
@@ -93,8 +122,13 @@ class YukiBot {
   command(name, run) { this.commands.set(name.toLowerCase(), run); return this; }
   /** Every message that is not one of your commands */
   onMessage(run) { this.messageHandler = run; return this; }
-  /** A tap on a button: onButton(async (data, query) => {}). Return a text to show it to the person. */
+  /** A tap on a button: onButton(async (data, tap) => {}). Return a text to show it to the person.
+   *  tap.edit(text, buttons) changes the message, tap.buttons(rows) only its buttons, tap.media({ photo }, buttons) its photo, and tap.reply(text) writes a new one. */
   onButton(run) { this.buttonHandler = run; return this; }
+  /** Taps on buttons whose data starts with a name: onTap('page', async (tap, value) => {}) gets value '2' for 'page:2' */
+  onTap(name, run) { this.taps.set(name, run); return this; }
+  /** Everything else that happens: on('message_reaction', async (event) => {}), also edited_message, poll_answer and my_chat_member */
+  on(type, run) { this.events.set(type, run); return this; }
   /** Someone came into or left a group: onJoin(async (user, msg) => {}) */
   onJoin(run) { this.joinHandler = run; return this; }
   onLeave(run) { this.leaveHandler = run; return this; }
@@ -104,17 +138,23 @@ class YukiBot {
   async handle(update) {
     try {
       const m = update.message, q = update.callback_query;
-      if (q) { const text = await this.buttonHandler(q.data, q); await this.call('answerCallbackQuery', { callback_query_id: q.id, ...(typeof text === 'string' ? { text } : {}) }); }
+      if (q) {
+        const chat = q.message.chat.id, id = q.message.message_id, i = q.data.indexOf(':'), run = this.taps.get(i < 0 ? q.data : q.data.slice(0, i)); let text;
+        const tap = { ...q, edit: (t, more) => this.edit(chat, id, t, more), buttons: (rows) => this.editButtons(chat, id, rows), media: (x, more) => this.editMedia(chat, id, x, more), reply: (t, more) => this.send(chat, t, more), delete: () => this.delete(chat, id) };
+        try { text = await (run ? run(tap, i < 0 ? '' : q.data.slice(i + 1)) : this.buttonHandler(q.data, tap)); }
+        finally { await this.call('answerCallbackQuery', { callback_query_id: q.id, ...(typeof text === 'string' ? { text } : {}) }).catch(() => {}); } // the circle on the button stops, also after an error
+      }
       else if (m) {
-        const reply = (text, more) => this.send(m.chat.id, text, more), c = /^\/(\w+)(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(m.text || ''), run = c && this.commands.get(c[1].toLowerCase());
+        if (m.chat.type !== 'private') { this.me ??= await this.call('getMe'); const me = this.me; m.forMe = m.reply_to_message?.from?.id === me.id || new RegExp(`(^|[^\\w@.])@${me.username.replace(/\./g, '\\.')}(?![\\w]|\\.\\w)`, 'i').test(m.text || m.caption || ''); } else m.forMe = true; // false: people talk to each other in a group
+        const reply = (text, more) => this.send(m.chat.id, text, more), c = /^\/(\w+)(?:@[\w.]+)?(?:\s+([\s\S]*))?$/.exec(m.text || ''), run = c && this.commands.get(c[1].toLowerCase());
         if (m.new_chat_members) { for (const u of m.new_chat_members) await this.joinHandler(u, { ...m, reply }); return; } if (m.left_chat_member) return void await this.leaveHandler(m.left_chat_member, { ...m, reply });
         if (run) await run({ ...m, reply }, c[2] || ''); else await this.messageHandler({ ...m, reply });
-      }
+      } else for (const [type, run] of this.events) if (update[type]) await run(update[type]);
     } catch (e) { this.errorHandler(e); }
   }
   /** Answers many chats at once, but the messages of one chat in their order */
   take(update) {
-    const id = (update.message || update.callback_query?.message)?.chat?.id ?? 0, l = this.chats.get(id);
+    const id = (update.message || update.edited_message || update.message_reaction || update.my_chat_member || update.callback_query?.message)?.chat?.id ?? 0, l = this.chats.get(id);
     if (l) return void l.push(update); this.chats.set(id, [update]); this.line.push(id); this.next();
   }
   next() {
@@ -124,7 +164,7 @@ class YukiBot {
     }
   }
   async start() {
-    this.running = true; let offset = 0; const me = await this.call('getMe'); console.log(`@${me.username} is running`);
+    this.running = true; let offset = 0; const me = this.me = await this.call('getMe'); console.log(`@${me.username} is running`);
     while (this.running) {
       try { for (const u of await this.call('getUpdates', { offset, timeout: 30 })) { offset = u.update_id + 1; this.take(u); } while (this.line.length) await pause(20); }
       catch (e) { if (e.code === 401) throw e; this.errorHandler(e); await new Promise((r) => setTimeout(r, (e.wait || 3) * 1000)); }
@@ -134,4 +174,5 @@ class YukiBot {
   /** Takes no new messages and finishes the ones it has */
   stop() { this.running = false; }
 }
+Object.assign(YukiBot, { btn, link, copy, pager });
 module.exports = YukiBot;

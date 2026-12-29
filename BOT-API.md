@@ -6,9 +6,21 @@ Write a program, run it on your own computer or server, and it answers in Yuki. 
 
 ## 1. Create a bot
 
-In Yuki, open Settings, Bots, Create a bot. The Yuki team allows every new bot first; until then the API answers with error 403. Without any program you can already post and send messages with an allowed bot right in the app.
+In Yuki, open Settings, Bots, Create a bot. The Yuki team allows every new bot first; until then the API answers with error 403. An allowed bot keeps working when you change its name, photo or description. If it is public, only its place in the public list waits for the team again.
 
 The bot has a **token** like `123:AbC...`. The token is the key to your bot, so keep it private. If someone else sees it, tap "New token" and the old one stops working.
+
+### A bot without a program
+
+You do not have to write code. Open your bot in Settings, Bots, and tap **Automatic answers**. "When someone writes *price*, send this": a text, a photo and buttons. The Yuki server answers, so you need no computer that runs all day.
+
+- **Words:** `price, how much` answers when one of them is in the message. "Only this exact text" is stricter. `/menu` makes a command, and it shows in the list of commands.
+- **Everything else:** one answer for messages that fit nothing. In groups it is used only when someone mentions the bot, and not while a program of yours is running.
+- **Buttons:** open another answer (a text changes in place, like the pages of a menu), open a link, or copy a text.
+- **Look:** `*bold*`, `_italic_`, `~crossed out~`, `||hidden||` and `[words](https://example.com)`.
+- Up to 50 answers. If you also run a program, messages that got an automatic answer do not reach it.
+
+"Post" and "Send message" on the same page publish a post or write to all chats of the bot.
 
 ## 2. Your first bot
 
@@ -20,6 +32,7 @@ Put this in `bot.js` in the same folder:
 
 ```js
 const YukiBot = require('./yuki-bot');
+const { btn, link, copy, pager, file } = YukiBot;
 
 const bot = new YukiBot({
   token: 'YOUR-TOKEN',
@@ -28,15 +41,10 @@ const bot = new YukiBot({
 
 bot.command('start', (msg) => msg.reply(`Hi ${msg.from.first_name}!`));
 
-bot.command('color', (msg) => msg.reply('Pick one:', {
-  reply_markup: { inline_keyboard: [[
-    { text: 'Blue', callback_data: 'blue' },
-    { text: 'Red', callback_data: 'red' },
-  ]] },
-}));
+bot.command('color', (msg) => msg.reply('Pick one:', [[btn('Blue', 'blue'), btn('Red', 'red')]]));
 
 bot.onButton((data) => `You picked ${data}`);
-bot.onMessage((msg) => msg.reply(`You said: ${msg.text}`));
+bot.onMessage((msg) => { if (msg.forMe) return msg.reply(`You said: ${msg.text}`); });
 
 bot.start();
 ```
@@ -51,6 +59,8 @@ node bot.js
 
 Open your bot in Yuki and tap Start.
 
+`msg.forMe` is false when people only talk to each other in a group, so the bot does not answer everything.
+
 ## Python
 
 Download `yuki_bot.py` for Python 3.8 or newer:
@@ -58,7 +68,7 @@ Download `yuki_bot.py` for Python 3.8 or newer:
 [bot/yuki_bot.py](bot/yuki_bot.py)
 
 ```python
-from yuki_bot import YukiBot
+from yuki_bot import YukiBot, File, btn, link, copy, pager
 
 bot = YukiBot("YOUR-TOKEN", "https://YOUR-SERVER#KEY")
 
@@ -66,44 +76,144 @@ bot = YukiBot("YOUR-TOKEN", "https://YOUR-SERVER#KEY")
 def start(msg, args):
     msg.reply("Hi!")
 
+@bot.command("color")
+def color(msg, args):
+    msg.reply("Pick one:", [[btn("Blue", "blue"), btn("Red", "red")]])
+
+@bot.button
+def picked(data, tap):
+    return "You picked " + data
+
 @bot.message
 def echo(msg):
-    msg.reply("You said: " + msg.text)
+    if msg.for_me: msg.reply("You said: " + msg.text)
 
 bot.start()
 ```
 
-## Buttons and links
+## Buttons
 
-Buttons sit under a message, like in Telegram. They come in `reply_markup` as `inline_keyboard`: a list of rows, and each row is a list of buttons.
-
-**A button that opens a link** has `url`. One tap opens the page, and your bot has nothing to do:
+Buttons sit under a message. Give a list of rows, and each row is a list of buttons:
 
 ```js
-bot.command('links', (msg) => msg.reply('Where to?', {
-  reply_markup: { inline_keyboard: [
-    [{ text: 'Open website', url: 'https://example.com' }],
-    [{ text: 'Email us', url: 'mailto:hello@example.com' }, { text: 'My profile', url: 'yuki://user/kai' }],
-  ] },
-}));
+bot.command('menu', (msg) => msg.reply('What do you need?', [
+  [btn('Prices', 'prices'), btn('Order', 'order', 'success')],
+  [link('Website', 'https://example.com')],
+  [copy('Copy the code', 'YUKI5')],
+]));
 ```
 
 ```python
-@bot.command("links")
-def links(msg, args):
-    msg.reply("Where to?", reply_markup={"inline_keyboard": [
-        [{"text": "Open website", "url": "https://example.com"}],
-        [{"text": "Email us", "url": "mailto:hello@example.com"}, {"text": "My profile", "url": "yuki://user/kai"}],
-    ]})
+@bot.command("menu")
+def menu(msg, args):
+    msg.reply("What do you need?", [
+        [btn("Prices", "prices"), btn("Order", "order", "success")],
+        [link("Website", "https://example.com")],
+        [copy("Copy the code", "YUKI5")],
+    ])
 ```
 
-Without a library:
+- `btn(text, data, style)` tells your bot something. `data` has up to 64 bytes.
+- `link(text, url, style)` opens a link. Your bot has nothing to do.
+- `copy(text, what, style)` copies a text, up to 256 letters.
+- `style` is `primary` (blue), `success` (green) or `danger` (red). Leave it out for a normal button.
+- Up to 20 rows, and up to 8 buttons in a row. Two or three in a row are easy to read.
+
+### Taps
+
+`onButton` gets every tap. Return a text to show it for a moment:
+
+```js
+bot.onButton((data) => (data === 'order' ? 'Order sent!' : 'Not ready yet'));
+```
+
+For more buttons, give each group its own name. The part after `:` is the value:
+
+```js
+bot.command('buy', (msg) => msg.reply('How many?', [[btn('1', 'buy:1'), btn('2', 'buy:2'), btn('5', 'buy:5')]]));
+bot.onTap('buy', async (tap, count) => {
+  await tap.edit(`You take ${count}. Thank you, ${tap.from.first_name}!`);
+});
+```
+
+```python
+@bot.command("buy")
+def buy(msg, args):
+    msg.reply("How many?", [[btn("1", "buy:1"), btn("2", "buy:2"), btn("5", "buy:5")]])
+
+@bot.tap("buy")
+def bought(tap, count):
+    tap.edit("You take " + count + ". Thank you, " + tap["from"]["first_name"] + "!")
+```
+
+What you can do with a tap:
+
+- `tap.edit(text, buttons)` changes the message
+- `tap.buttons(rows)` changes only the buttons. The message does not say "Edited"
+- `tap.media({ photo, caption }, buttons)`, in Python `tap.media(buttons, photo=..., caption=...)`, puts another photo, video or file in the same message
+- `tap.reply(text, buttons)` writes a new message
+- `tap.delete()` deletes the message
+
+**An edit without buttons takes the buttons away.** Give them again when they should stay.
+
+### A menu with pages
+
+The whole menu stays in one message. `pager` makes the row with ‹ 2 / 5 › for you:
+
+```js
+const items = ['Apples', 'Bananas', 'Cherries', 'Dates', 'Figs', 'Grapes', 'Kiwis'];
+const PER_PAGE = 3, pages = Math.ceil(items.length / PER_PAGE);
+const shopText = (page) => items.slice(page * PER_PAGE, (page + 1) * PER_PAGE).join('\n');
+
+bot.command('shop', (msg) => msg.reply(shopText(0), [pager('shop', 0, pages)]));
+bot.onTap('shop', (tap, page) => tap.edit(shopText(Number(page)), [pager('shop', Number(page), pages)]));
+```
+
+```python
+items = ["Apples", "Bananas", "Cherries", "Dates", "Figs", "Grapes", "Kiwis"]
+PER_PAGE = 3
+pages = -(-len(items) // PER_PAGE)
+
+def shop_text(page): return "\n".join(items[page * PER_PAGE:(page + 1) * PER_PAGE])
+
+@bot.command("shop")
+def shop(msg, args):
+    msg.reply(shop_text(0), [pager("shop", 0, pages)])
+
+@bot.tap("shop")
+def shop_page(tap, page):
+    tap.edit(shop_text(int(page)), [pager("shop", int(page), pages)])
+```
+
+### A menu with a way back
+
+```js
+const home = [[btn('Settings', 'go:settings'), btn('Help', 'go:help')]];
+bot.command('home', (msg) => msg.reply('Home', home));
+bot.onTap('go', (tap, where) => {
+  if (where === 'settings') return tap.edit('Settings', [[btn('Sound on', 'sound:on'), btn('Sound off', 'sound:off')], [btn('‹ Back', 'go:home')]]);
+  if (where === 'help') return tap.edit('Write /home to start', [[btn('‹ Back', 'go:home')]]);
+  return tap.edit('Home', home);
+});
+
+// A switch: only the button changes
+bot.onTap('sound', async (tap, on) => {
+  await tap.buttons([[btn(on === 'on' ? '✓ Sound on' : 'Sound on', 'sound:on'), btn(on === 'off' ? '✓ Sound off' : 'Sound off', 'sound:off')], [btn('‹ Back', 'go:home')]]);
+  return 'Saved';
+});
+```
+
+### Buttons without a library
+
+They come in `reply_markup` as `inline_keyboard`, like in Telegram:
 
 ```
-curl -H "Content-Type: application/json" -d '{"chat_id":5,"text":"Where to?","reply_markup":{"inline_keyboard":[[{"text":"Open website","url":"https://example.com"}]]}}' "https://YOUR-SERVER/bot<token>/sendMessage"
+curl -H "Content-Type: application/json" -d '{"chat_id":5,"text":"Where to?","reply_markup":{"inline_keyboard":[[{"text":"Open website","url":"https://example.com"},{"text":"Yes","callback_data":"yes","style":"success"},{"text":"Copy","copy_text":{"text":"YUKI5"}}]]}}' "https://YOUR-SERVER/bot<token>/sendMessage"
 ```
 
-These links work in `url`:
+Change them with `editMessageText`, `editMessageCaption`, `editMessageMedia` or `editMessageReplyMarkup`. Answer every tap with `answerCallbackQuery`, also without a text, so the circle on the button stops. The libraries do that for you. `web_app` and `login_url` from Telegram bots open their `url` as a normal link.
+
+### Links that work
 
 - `https://example.com/page` or `http://example.com/page`: opens in the browser, or in the app that belongs to the page
 - `example.com`: the same as `https://example.com`
@@ -111,33 +221,62 @@ These links work in `url`:
 - `yuki://post/12` and `yuki://join/CODE`: a post, or an invite to a group
 - `mailto:hello@example.com` and `tel:+123456789`: starts an email, or fills in a phone number
 
-Other links are refused with `inline keyboard button URL '...' is invalid`. A link can have up to 2048 characters. Buttons with a link show a small arrow, and holding one copies the link.
+Other links are refused with `inline keyboard button URL '...' is invalid`. A link can have up to 2048 characters.
 
-**A button that tells your bot something** has `callback_data`, up to 64 bytes. The tap arrives as `callback_query`, and `bot.onButton` gets it:
+## Buttons under the text field
+
+These show where people write. A tap sends the text of the button like a normal message, so your bot gets it in `onMessage`:
 
 ```js
-bot.command('menu', (msg) => msg.reply('Hungry?', {
-  reply_markup: { inline_keyboard: [
-    [{ text: 'Yes', callback_data: 'yes' }, { text: 'No', callback_data: 'no' }],
-    [{ text: 'See the menu', url: 'https://example.com/menu' }],
-  ] },
-}));
-bot.onButton((data) => (data === 'yes' ? 'Coming up!' : 'Maybe later'));
+bot.command('drink', (msg) => msg.reply('What would you like?', { keyboard: { rows: [['Tea', 'Coffee'], ['Nothing']], once: true, hint: 'Choose a drink' } }));
+bot.command('hide', (msg) => msg.reply('Buttons are gone', { keyboard: null }));
 ```
 
-- A button has either `url` or `callback_data`, not both. A tap on a link button does not reach your bot.
-- Up to 20 rows, and up to 8 buttons in a row. Two or three in a row are easy to read.
-- `web_app` and `login_url` from Telegram bots open their `url` as a normal link.
-- Change the buttons later with `editMessageReplyMarkup`. Without `reply_markup` they disappear.
-- Links in the text can be tapped too: just write `https://example.com`. With `parse_mode`, `<a href="https://example.com">Website</a>` and `[Website](https://example.com)` become `Website: https://example.com`.
+```python
+@bot.command("drink")
+def drink(msg, args):
+    msg.reply("What would you like?", keyboard={"rows": [["Tea", "Coffee"], ["Nothing"]], "once": True, "hint": "Choose a drink"})
+
+@bot.command("hide")
+def hide(msg, args):
+    msg.reply("Buttons are gone", keyboard=None)
+```
+
+They stay until you send others or take them away. With `once` they go away after a tap. In a group everyone sees them. Without a library it is `reply_markup` with `keyboard`, `one_time_keyboard` and `input_field_placeholder`, or `remove_keyboard`. Buttons that ask for a phone number or a place are sent as normal text here.
+
+## Bold, links and hidden words
+
+```js
+bot.command('look', (msg) => msg.reply('*Bold*, _italic_, `code`, ~old~, ||hidden|| and [a link](https://example.com)', { markdown: true }));
+bot.command('look2', (msg) => msg.reply('<b>Bold</b>, <i>italic</i> and <a href="https://example.com">a link</a>', { html: true }));
+```
+
+```python
+@bot.command("look")
+def look(msg, args):
+    msg.reply("*Bold*, _italic_, `code`, ~old~, ||hidden|| and [a link](https://example.com)", markdown=True)
+```
+
+With `markdown: true` (`parse_mode` `MarkdownV2`):
+
+- `*bold*`, `_italic_`, `__underlined__`, `~crossed out~`
+- `||hidden until a tap||`
+- one ` before and after for code, three for a block of code
+- a line that starts with `>` is a quote
+- `[words](https://example.com)` is a link
+
+With `html: true` (`parse_mode` `HTML`): `<b>`, `<i>`, `<u>`, `<s>`, `<code>`, `<pre>`, `<blockquote>`, `<tg-spoiler>` for hidden words, and `<a href="https://example.com">words</a>`.
+
+- It works for messages, captions and edits. Without a library use `parse_mode`, or `entities` and `caption_entities` like in Telegram.
+- A mark without an end stays in the text, so a single `*` never breaks a message. Put `\` before a mark to show it.
+- When you put words of other people in a text with marks, `\` or `&lt;` keeps them from changing the look.
+- Up to 100 marks in a message. Phones with Yuki 1.9.8 or older show the words without the look and without links behind words.
 
 ## 3. Send photos, videos, music and files
 
 Give each one a file from your disk, an https link, or the `file_id` of something you already sent or got.
 
 ```js
-const { file } = YukiBot;
-
 bot.command('photo', (msg) => bot.sendPhoto(msg.chat.id, file('cat.jpg'), { caption: 'My cat' }));
 bot.command('video', (msg) => bot.sendVideo(msg.chat.id, file('party.mp4')));
 bot.command('song', (msg) => bot.sendAudio(msg.chat.id, file('song.mp3'), { caption: 'My song' }));
@@ -155,8 +294,6 @@ bot.command('album', (msg) => bot.sendAlbum(msg.chat.id, [
 The same in Python:
 
 ```python
-from yuki_bot import YukiBot, File
-
 @bot.command("photo")
 def photo(msg, args):
     bot.send_photo(msg["chat"]["id"], File.open("cat.jpg"), caption="My cat")
@@ -178,6 +315,23 @@ Without a library:
 
 ```
 curl -F chat_id=5 -F photo=@cat.jpg -F caption=Cat "https://YOUR-SERVER/bot<token>/sendPhoto"
+```
+
+**The same file again:** keep the `file_id` from the answer and send that. It is much faster, and the file is stored only once.
+
+```js
+let cat;
+bot.command('cat', async (msg) => {
+  const sent = await bot.sendPhoto(msg.chat.id, cat || file('cat.jpg'));
+  cat = sent.photo[0].file_id;
+});
+```
+
+**Another photo in the same message:**
+
+```js
+bot.command('gallery', (msg) => bot.sendPhoto(msg.chat.id, file('one.jpg'), { caption: '1 of 2', buttons: [[btn('Next', 'pic:two')]] }));
+bot.onTap('pic', (tap, name) => tap.media({ photo: file(`${name}.jpg`), caption: name }, [[btn('Next', name === 'two' ? 'pic:one' : 'pic:two')]]));
 ```
 
 - Photos: JPG, PNG, WebP or GIF
@@ -203,9 +357,37 @@ bot.onMessage(async (msg) => {
 
 Videos, voice messages and files are only on the server for a short time, so download them at once.
 
-## 5. Look after a group
+## 5. Bots in groups
 
-Add the bot to your group. Then open the members of the group and make the bot an admin. Only then it can remove people and delete the messages of others, and it gets every message.
+Add the bot to your group. **It hears everything that happens there and can write, without being an admin.** People in the group can see that a bot is there. Messages that are for another bot (`/start@other_bot`) do not reach yours.
+
+An admin is needed only for this. Open the members of the group and make the bot an admin when it should:
+
+- remove people, or delete the messages of others
+- add people (`bot.add`) and make invite links (`bot.inviteLink`)
+- change the name or the photo of the group, or make other people admins
+
+```js
+// Write in a group only when someone means the bot
+bot.onMessage((msg) => {
+  if (!msg.forMe) return;                       // people talk to each other
+  return msg.reply('Yes?');
+});
+
+// Everything else that happens
+bot.on('message_reaction', (e) => console.log(e.user.first_name, e.new_reaction[0]?.emoji));
+bot.on('edited_message', (msg) => console.log('Edited:', msg.text));
+bot.on('poll_answer', (vote) => console.log(vote.user.first_name, vote.option_ids));
+bot.on('my_chat_member', (e) => console.log('In', e.chat.title, 'I am now', e.new_chat_member.status));
+```
+
+```python
+@bot.on("message_reaction")
+def reacted(e):
+    print(e["user"]["first_name"], e["new_reaction"])
+```
+
+Commands for a group:
 
 ```js
 // Reply to someone's message with /kick
@@ -227,6 +409,9 @@ bot.onMessage(async (msg) => {
     await bot.delete(msg.chat.id, msg.message_id);
   }
 });
+
+// Bring someone in who has written to the bot, or send them a link
+bot.command('invite', async (msg) => msg.reply(await bot.inviteLink(msg.chat.id)));
 
 // Ask the group
 bot.command('vote', (msg) => bot.sendPoll(msg.chat.id, 'Where do we eat?', ['Pizza', 'Sushi']));
@@ -253,11 +438,8 @@ A bot cannot remove the group creator or another admin. Someone who was removed 
 ## 6. More things to do
 
 ```js
-// Change a message after a tap on a button
-bot.onButton(async (data, tap) => {
-  await bot.edit(tap.message.chat.id, tap.message.message_id, `You picked ${data}`);
-  return 'Saved';
-});
+// No sound on the phones
+bot.command('quiet', (msg) => msg.reply('Good night', { silent: true }));
 
 // React to a message and show "typing"
 bot.command('love', (msg) => bot.react(msg.chat.id, msg.message_id, '❤️'));
@@ -313,21 +495,28 @@ If the server address ends with `#` and a fingerprint, the server uses its own k
 
 **setWebhook:** Yuki sends each update to your `https://` address (`url`). With `secret_token`, every request carries it in the header `X-Telegram-Bot-Api-Secret-Token`. Answer with status 200. `deleteWebhook` turns it off, `getWebhookInfo` shows the last error.
 
-Updates wait for 24 hours, at most 1000 per bot. An update has one of these:
+Updates wait for 24 hours, at most 1000 per bot. When your program has not asked for 10 minutes, normal talk in groups is not kept for it, only what is meant for your bot. An update has one of these:
 
-- `message`: someone wrote. It has `message_id`, `from`, `chat`, `date` and `text`, or `photo`, `video`, `voice`, `document`, `sticker`, `location`, and `caption` when there is one. `reply_to_message` is the message they answered. `new_chat_members` or `left_chat_member` tell that someone joined or left a group.
+- `message`: someone wrote. It has `message_id`, `from`, `chat`, `date` and `text`, or `photo`, `video`, `voice`, `document`, `sticker`, `location`, `poll`, and `caption` when there is one. `reply_to_message` is the message they answered. `new_chat_members`, `left_chat_member`, `new_chat_title`, `new_chat_photo`, `delete_chat_photo` and `pinned_message` tell what happened in a group.
+- `edited_message`: someone changed a message
 - `callback_query`: someone tapped a button. It has `id`, `from`, `message` and `data`.
+- `message_reaction`: someone reacted. It has `chat`, `message_id`, `user`, `old_reaction` and `new_reaction`
+- `poll_answer`: someone voted. It has `poll_id`, `user` and `option_ids`, counted from 0
+- `my_chat_member`: your bot was added, removed, or made an admin
 
-`chat.id` is positive in private chats and negative in groups. In groups a bot gets only commands, messages that mention it, and replies to it. If a group admin makes the bot an admin, it gets every message. A bot cannot write first: the person has to open the chat.
+With `allowed_updates` you get only the kinds you want.
 
-In channels (`chat.type` is `channel`) only admins write, so a bot has to be an admin there.
+`chat.id` is positive in private chats and negative in groups. A bot cannot write to a person first: the person has to open the chat.
+
+In channels (`chat.type` is `channel`) a program can write only when the bot is an admin there. "Send message" in the app also reaches channels where it is not.
 
 ## 10. All methods
 
 **Messages**
 
-- `sendMessage`: `chat_id`, `text`, `reply_markup`, `reply_parameters`
+- `sendMessage`: `chat_id`, `text`, `parse_mode` or `entities`, `reply_markup`, `reply_parameters`
 - `editMessageText`, `editMessageCaption`, `editMessageReplyMarkup`: `chat_id`, `message_id` and the new `text`, `caption` or `reply_markup`
+- `editMessageMedia`: `chat_id`, `message_id`, `media` like `{"type":"photo","media":"attach://new","caption":"Hi"}`, `reply_markup`. The file is then in the field `new`; a link or a `file_id` works too
 - `deleteMessage`: `chat_id`, `message_id`. Your bot's own messages, and as a group admin all messages
 - `deleteMessages`: `chat_id`, `message_ids`, up to 100
 - `forwardMessage`, `copyMessage`: `chat_id`, `from_chat_id`, `message_id`. Both send a copy in the name of the bot. Messages of a private chat can not be forwarded
@@ -348,18 +537,20 @@ In channels (`chat.type` is `channel`) only admins write, so a bot has to be an 
 - `sendPoll`: `question`, `options`, only in groups
 - `getFile`: `file_id`. Then download from `https://YOUR-SERVER/file/bot<token>/<file_path>`
 
-All of them need `chat_id`, and can have `reply_markup` and `reply_parameters` like `{"message_id":12}`. `sendMediaGroup` and `sendPoll` have no buttons.
+All of them need `chat_id`, and can have `reply_markup`, `parse_mode`, `disable_notification` (arrives without a sound) and `reply_parameters` like `{"message_id":12}`. `sendMediaGroup` and `sendPoll` have no buttons.
 
 **Groups**
 
 - `banChatMember` (or `kickChatMember`): `chat_id`, `user_id`. Removes a person. Admin only
 - `unbanChatMember`: does nothing, because nobody is banned for good
+- `addChatMember`: `chat_id`, `user_id`. Only in Yuki. Adds someone who has written to the bot. Private accounts and people who were removed before can only join with a link. Admin only
+- `exportChatInviteLink`, `createChatInviteLink`: `chat_id`. Both give the one link of the group. Admin only
 - `promoteChatMember`: `chat_id`, `user_id`, and `can_manage_chat` = true for an admin, false for a normal member. Admin only
 - `setChatTitle`: `chat_id`, `title`. Admin only
 - `setChatPhoto`: `chat_id`, `photo`. Admin only
 - `deleteChatPhoto`: `chat_id`. Admin only
 - `getChat`, `getChatMemberCount`, `getChatAdministrators`: `chat_id`
-- `getChatMember`: `chat_id`, `user_id`. `status` is `creator`, `administrator`, `member` or `left`
+- `getChatMember`: `chat_id`, `user_id`. `status` is `creator`, `administrator`, `member` or `left`. Someone who shares no chat with your bot is `user not found`
 - `leaveChat`: `chat_id`
 
 **Your bot and people**
@@ -375,13 +566,13 @@ All of them need `chat_id`, and can have `reply_markup` and `reply_parameters` l
 - `setWebhook`: `url`, `secret_token`, `drop_pending_updates`
 - `deleteWebhook`, `getWebhookInfo`
 
-**Buttons:** `reply_markup` with `inline_keyboard`, a list of rows. A button has `text` and either `callback_data` (up to 64 bytes) or `url`. More under "Buttons and links".
+**Buttons:** `reply_markup` with `inline_keyboard`, a list of rows. A button has `text`, one of `callback_data` (up to 64 bytes), `url` or `copy_text`, and `style` if you like. Or `keyboard` and `remove_keyboard` for the buttons under the text field. More under "Buttons".
 
 ## 11. Telegram libraries
 
 Many Telegram libraries work when you change their server address to `https://YOUR-SERVER`, for example `telegram.apiRoot` in Telegraf. With a fingerprint address, use the two libraries above instead.
 
-Not available: payments, inline mode, custom keyboards under the text field, invite links, pinned messages, muting people, and text formatting (marks from `HTML` and `MarkdownV2` are removed).
+Not available: payments, inline mode, group descriptions, pinning messages, muting people, and buttons that ask for a phone number or a place.
 
 ## 12. When something does not work
 
@@ -392,11 +583,15 @@ Not available: payments, inline mode, custom keyboards under the text field, inv
 - `inline keyboard button URL '...' is invalid`: write the whole link, like `https://example.com/page`
 - A link button does nothing: update the app. Before Yuki 1.9.4 it opened only `https://` links
 - `terminated by other getUpdates request`: the program runs twice
-- The bot is quiet in a group: people have to write a command or mention it, or you make it an admin
+- `BUTTON_TYPE_INVALID`: a button needs `callback_data`, `url` or `copy_text`
+- `message is not modified`: the text and the buttons are the same as before. The libraries ignore this
+- The buttons disappeared after an edit: give them again with the new text
+- The bot answers everything in a group: check `msg.forMe` (Python: `msg.for_me`) first
+- Something else: open the bot in Settings, Bots. The page shows if your program is running and the last error
 
 ## 13. Limits
 
 - About 100 requests per second (`botRequestsPerSecond` in `config.json` of the server). On error 429, wait `retry_after` seconds and send it again. The two libraries do this by themselves.
 - Text up to 4096 characters, captions up to 1024.
 - Videos and voice messages are deleted from the server and files after 10 minutes.
-- Public bots appear in the bot list after the Yuki team approved them.
+- Public bots appear in the bot list after the Yuki team approved them. After a change they wait for the list again, but keep working.
