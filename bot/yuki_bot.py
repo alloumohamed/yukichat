@@ -135,6 +135,13 @@ class YukiBot:
     def kick(self, chat_id, user_id):
         """Removes someone from a group. The bot must be a group admin."""
         return self.call("banChatMember", chat_id=chat_id, user_id=user_id)
+    def mute(self, chat_id, user_id, minutes=0):
+        """Stops someone in a group from writing, for some minutes or, without them, until unmute(). The bot must be a group admin."""
+        return self.call("restrictChatMember", chat_id=chat_id, user_id=user_id, permissions={"can_send_messages": False}, until_date=int(time.time() + minutes * 60) if minutes else 0)
+    def unmute(self, chat_id, user_id): return self.call("restrictChatMember", chat_id=chat_id, user_id=user_id, permissions={"can_send_messages": True})
+    def log(self, chat_id, type=None):
+        """What happened in the group in the last 2 days, the newest first. type: deleted, people, settings, or nothing for all. The bot must be a group admin."""
+        return self.call("getChatLog", chat_id=chat_id, **({"type": type} if type else {}))
     def add(self, chat_id, user_id):
         """Adds someone who has written to the bot. The bot must be a group admin."""
         return self.call("addChatMember", chat_id=chat_id, user_id=user_id)

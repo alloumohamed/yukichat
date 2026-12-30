@@ -109,6 +109,11 @@ class YukiBot {
   react(chatId, messageId, emoji) { return this.call('setMessageReaction', { chat_id: chatId, message_id: messageId, reaction: emoji ? [{ type: 'emoji', emoji }] : [] }); }
   /** Removes someone from a group. The bot must be a group admin. */
   kick(chatId, userId) { return this.call('banChatMember', { chat_id: chatId, user_id: userId }); }
+  /** Stops someone in a group from writing, for some minutes or, without them, until unmute(). The bot must be a group admin. */
+  mute(chatId, userId, minutes = 0) { return this.call('restrictChatMember', { chat_id: chatId, user_id: userId, permissions: { can_send_messages: false }, until_date: minutes ? Math.floor(Date.now() / 1000 + minutes * 60) : 0 }); }
+  unmute(chatId, userId) { return this.call('restrictChatMember', { chat_id: chatId, user_id: userId, permissions: { can_send_messages: true } }); }
+  /** What happened in the group in the last 2 days, the newest first. type: deleted, people, settings, or nothing for all. The bot must be a group admin. */
+  log(chatId, type) { return this.call('getChatLog', { chat_id: chatId, ...(type ? { type } : {}) }); }
   /** Adds someone who has written to the bot. The bot must be a group admin. */
   add(chatId, userId) { return this.call('addChatMember', { chat_id: chatId, user_id: userId }); }
   /** A link that lets people join the group. The bot must be a group admin. */

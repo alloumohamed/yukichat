@@ -399,6 +399,16 @@ bot.command('kick', async (msg) => {
   await bot.kick(msg.chat.id, who.id);
 });
 
+// Reply with /mute 30 for 30 minutes, /mute until /unmute, and /log for what the admins deleted
+bot.command('mute', async (msg, args) => {
+  if (msg.chat.type !== 'group' || !await bot.isAdmin(msg.chat.id, msg.from.id)) return;
+  const who = msg.reply_to_message?.from; if (who) await bot.mute(msg.chat.id, who.id, Number(args[0]) || 0);
+});
+bot.command('log', async (msg) => {
+  if (msg.chat.type !== 'group' || !await bot.isAdmin(msg.chat.id, msg.from.id)) return;
+  const l = await bot.log(msg.chat.id, 'deleted'); return msg.reply(l.map((x) => x.text).join('\n') || 'Nothing was deleted');
+});
+
 // Say hello to new people
 bot.onJoin((user, msg) => msg.reply(`Welcome ${user.first_name}!`));
 bot.onLeave((user, msg) => msg.reply(`Bye ${user.first_name}`));
@@ -426,7 +436,7 @@ def kick(msg, args):
     if not bot.is_admin(chat, msg["from"]["id"]): return msg.reply("Only admins can do this")
     who = msg.get("reply_to_message", {}).get("from")
     if not who: return msg.reply("Reply to a message of the person")
-    bot.kick(chat, who["id"])
+    bot.kick(chat, who["id"])   # or bot.mute(chat, who["id"], 30), bot.unmute(chat, who["id"]), bot.log(chat)
 
 @bot.join
 def hello(user, msg):
@@ -542,6 +552,8 @@ All of them need `chat_id`, and can have `reply_markup`, `parse_mode`, `disable_
 **Groups**
 
 - `banChatMember` (or `kickChatMember`): `chat_id`, `user_id`. Removes a person. Admin only
+- `restrictChatMember`: `chat_id`, `user_id`, `permissions` like `{"can_send_messages":false}`, `until_date` in seconds since 1970. Mutes a member; `true` lets them write again. Without `until_date`, or with one under 30 seconds or over 366 days away, it stays until it is taken back. Admins can not be muted. Admin only
+- `getChatLog`: `chat_id`, `type` (`deleted`, `people` or `settings`, nothing for all), `limit` up to 100, `before` (an `id` from the list). Only in Yuki. What happened in the group in the last 2 days, the newest first: `id`, `date`, `type`, `text`, `from`, `user`, and for a deleted message `message` with its `kind` and `text`. Admin only
 - `unbanChatMember`: does nothing, because nobody is banned for good
 - `addChatMember`: `chat_id`, `user_id`. Only in Yuki. Adds someone who has written to the bot. Private accounts and people who were removed before can only join with a link. Admin only
 - `exportChatInviteLink`, `createChatInviteLink`: `chat_id`. Both give the one link of the group. Admin only
@@ -550,7 +562,7 @@ All of them need `chat_id`, and can have `reply_markup`, `parse_mode`, `disable_
 - `setChatPhoto`: `chat_id`, `photo`. Admin only
 - `deleteChatPhoto`: `chat_id`. Admin only
 - `getChat`, `getChatMemberCount`, `getChatAdministrators`: `chat_id`
-- `getChatMember`: `chat_id`, `user_id`. `status` is `creator`, `administrator`, `member` or `left`. Someone who shares no chat with your bot is `user not found`
+- `getChatMember`: `chat_id`, `user_id`. `status` is `creator`, `administrator`, `member`, `restricted` (muted, with `until_date`, 0 for no end) or `left`. Someone who shares no chat with your bot is `user not found`
 - `leaveChat`: `chat_id`
 
 **Your bot and people**
