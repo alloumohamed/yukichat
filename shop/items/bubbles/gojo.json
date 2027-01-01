@@ -13,6 +13,6 @@
   "pattern": ["gojo/pattern.webp"],
   "strength": 16,
   "size": 22,
-  "top": "gojo/peek.webp",
+  "top": "gojo/peek-v2.webp",
   "border": { "colors": ["#51DFFF", "#698FFF", "#BE87FF"], "neon": true, "width": 1.2 }
 }
