@@ -78,9 +78,12 @@ When you take a file away, the thing is no longer for sale, but people who bough
 | `board` (chess) | 2 colours: light, dark | a third colour for the last move |
 | `cards` (Yuno) | 2 colours | `picture`, layers |
 | `dice` (Ludo) | 2 colours: dice, points | |
+| `domino` | 2 colours: tile, points | a third colour for the back, `picture` and layers on the back |
 | `cue` (pool) | 3 colours | `fx` |
 | `cloth` (pool table) | 2 colours: cloth, wood | |
 | `set` | `items`: a list of two ids or more | One lower price for all. Who has a part pays only for the rest |
+
+Who sees the looks for games: dominoes, dice and the cards in a hand always look like their owner's. The pool table and cue are those of the player whose turn it is. In chess both boards are shown when the game begins, then each plays on the own one.
 
 Ready-made `fx`
 - frame: `spin` `comet` `pulse` `ghosts` `maple` `crescent`

@@ -3,7 +3,7 @@
   "kind": "set",
   "name": "Player set",
   "ar": "مجموعة اللاعب",
-  "price": 2700,
+  "price": 3100,
   "order": 20,
-  "items": ["board.neon", "cards.neoncat", "dice.neon", "cue.laser"]
+  "items": ["board.neon", "cards.neoncat", "dice.neon", "cue.laser", "domino.neon"]
 }

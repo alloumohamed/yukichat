@@ -1,0 +1,12 @@
+{
+  "id": "domino.blackgold",
+  "kind": "domino",
+  "name": "Black and gold",
+  "ar": "أسود وذهبي",
+  "price": 900,
+  "order": 30,
+  "colors": ["#1C1D24", "#FFD45A", "#111218"],
+  "layers": [
+    { "type": "shape", "shape": "diamond", "colors": ["#FFD45A"], "size": 60 }
+  ]
+}

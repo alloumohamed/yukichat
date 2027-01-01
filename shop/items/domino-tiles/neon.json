@@ -1,0 +1,15 @@
+{
+  "id": "domino.neon",
+  "kind": "domino",
+  "name": "Neon",
+  "ar": "نيون",
+  "price": 900,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#17122E", "#FF6FD0", "#120D26"],
+  "layers": [
+    { "type": "pattern", "shape": "spark", "colors": ["#22E6FF", "#FF3DB8"], "size": 14, "strength": 30 },
+    { "type": "picture", "picture": "neon/bolt.webp", "size": 110 }
+  ]
+}

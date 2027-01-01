@@ -1,0 +1,9 @@
+{
+  "id": "domino.wood",
+  "kind": "domino",
+  "name": "Wood",
+  "ar": "خشب",
+  "price": 600,
+  "order": 20,
+  "colors": ["#D9A566", "#3B2210", "#A8703A"]
+}
