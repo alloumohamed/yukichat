@@ -1,0 +1,12 @@
+{
+  "id": "pieces.fantasy",
+  "kind": "pieces",
+  "name": "Fantasy",
+  "ar": "خيالية",
+  "about": "By Maurizio Monge, from lichess (MIT).",
+  "aboutAr": "من تصميم Maurizio Monge، من lichess (MIT).",
+  "price": 900,
+  "order": 30,
+  "new": "2027-03-01",
+  "folder": "pieces-fantasy"
+}

@@ -76,6 +76,7 @@ When you take a file away, the thing is no longer for sale, but people who bough
 | `pack` (emoji) | `file` from `emoji/` | `picture` for the shop |
 | `stickers` | `pictures`, up to 60 names | |
 | `board` (chess) | 2 colours: light, dark | a third colour for the last move |
+| `pieces` (chess) | `folder`: a folder in `pictures/` with 12 pictures, or 4 colours | With colours: white piece, its lines, black piece, its lines |
 | `cards` (Yuno) | 2 colours | `picture`, layers |
 | `dice` (Ludo) | 2 colours: dice, points | |
 | `domino` | 2 colours: tile, points | a third colour for the back, `picture` and layers on the back |
@@ -83,7 +84,9 @@ When you take a file away, the thing is no longer for sale, but people who bough
 | `cloth` (pool table) | 2 colours: cloth, wood | |
 | `set` | `items`: a list of two ids or more | One lower price for all. Who has a part pays only for the rest |
 
-Who sees the looks for games: dominoes, dice and the cards in a hand always look like their owner's. The pool table and cue are those of the player whose turn it is. In chess both boards are shown when the game begins, then each plays on the own one.
+**Chess pieces.** Put 12 pictures in a folder like `pictures/my-pieces/`: `wk wq wr wb wn wp` for white and `bk bq br bb bn bp` for black (king, queen, rook, bishop, knight, pawn), each `.webp`, `.png` or `.jpg`. Square pictures of about 192 points look best. Then write `"folder": "my-pieces"`. The sets that are here come from lichess; who made them is in `pictures/PIECES.txt`. Before you take another one, look at its licence in [lichess' list](https://github.com/lichess-org/lila/blob/master/COPYING.md): many sets there may not be used in a shop.
+
+Who sees the looks for games: dominoes, dice and the cards in a hand always look like their owner's. The pool table and cue are those of the player whose turn it is. In chess both boards and the pieces are shown when the game begins, then you each play on your own.
 
 Ready-made `fx`
 - frame: `spin` `comet` `pulse` `ghosts` `maple` `crescent`

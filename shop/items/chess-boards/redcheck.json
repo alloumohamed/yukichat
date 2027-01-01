@@ -1,0 +1,13 @@
+{
+  "id": "board.redcheck",
+  "kind": "board",
+  "name": "Checkers red",
+  "ar": "أحمر الداما",
+  "price": 500,
+  "order": 100,
+  "colors": [
+    "#F4E0D5",
+    "#B3423D",
+    "#FFC94A"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "board.sky",
+  "kind": "board",
+  "name": "Sky",
+  "ar": "سماء",
+  "price": 400,
+  "order": 60,
+  "colors": [
+    "#F0F7FC",
+    "#8CC1E6",
+    "#FFE066"
+  ]
+}

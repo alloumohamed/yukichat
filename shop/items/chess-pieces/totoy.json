@@ -1,0 +1,12 @@
+{
+  "id": "pieces.totoy",
+  "kind": "pieces",
+  "name": "Totoy",
+  "ar": "توتوي",
+  "about": "By Kosal Sen, from lichess (CC BY 4.0).",
+  "aboutAr": "من تصميم Kosal Sen، من lichess (CC BY 4.0).",
+  "price": 500,
+  "order": 80,
+  "new": "2027-03-01",
+  "folder": "pieces-totoy"
+}

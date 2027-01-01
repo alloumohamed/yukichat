@@ -1,0 +1,13 @@
+{
+  "id": "board.sunset",
+  "kind": "board",
+  "name": "Sunset",
+  "ar": "غروب",
+  "price": 500,
+  "order": 90,
+  "colors": [
+    "#FCE5BB",
+    "#DD8B2D",
+    "#FF6B3D"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "pieces.firi",
+  "kind": "pieces",
+  "name": "Silver and gold",
+  "ar": "فضي وذهبي",
+  "about": "By James Faure, from lichess (CC BY 4.0).",
+  "aboutAr": "من تصميم James Faure، من lichess (CC BY 4.0).",
+  "price": 1200,
+  "order": 50,
+  "new": "2027-03-01",
+  "folder": "pieces-firi"
+}

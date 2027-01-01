@@ -1,0 +1,12 @@
+{
+  "id": "pieces.spatial",
+  "kind": "pieces",
+  "name": "Spatial",
+  "ar": "فضائية",
+  "about": "By Maurizio Monge, from lichess (MIT).",
+  "aboutAr": "من تصميم Maurizio Monge، من lichess (MIT).",
+  "price": 700,
+  "order": 40,
+  "new": "2027-03-01",
+  "folder": "pieces-spatial"
+}

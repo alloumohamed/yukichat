@@ -1,0 +1,12 @@
+{
+  "id": "pieces.chessnut",
+  "kind": "pieces",
+  "name": "Chessnut",
+  "ar": "كستناء",
+  "about": "By Alexis Luengas, from lichess (Apache 2.0).",
+  "aboutAr": "من تصميم Alexis Luengas، من lichess (Apache 2.0).",
+  "price": 500,
+  "order": 70,
+  "new": "2027-03-01",
+  "folder": "pieces-chessnut"
+}

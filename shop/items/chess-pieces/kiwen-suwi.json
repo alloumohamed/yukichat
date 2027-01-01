@@ -1,0 +1,12 @@
+{
+  "id": "pieces.kiwen-suwi",
+  "kind": "pieces",
+  "name": "Kiwen suwi",
+  "ar": "كيوين سوي",
+  "about": "By neverRare, from lichess (CC BY 4.0).",
+  "aboutAr": "من تصميم neverRare، من lichess (CC BY 4.0).",
+  "price": 500,
+  "order": 90,
+  "new": "2027-03-01",
+  "folder": "pieces-kiwen-suwi"
+}

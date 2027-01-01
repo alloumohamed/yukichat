@@ -1,0 +1,12 @@
+{
+  "id": "pieces.rhosgfx",
+  "kind": "pieces",
+  "name": "Warm",
+  "ar": "دافئة",
+  "about": "By RhosGFX, from lichess (CC0 1.0).",
+  "aboutAr": "من تصميم RhosGFX، من lichess (CC0 1.0).",
+  "price": 600,
+  "order": 10,
+  "new": "2027-03-01",
+  "folder": "pieces-rhosgfx"
+}

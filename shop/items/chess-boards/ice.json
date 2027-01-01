@@ -1,0 +1,13 @@
+{
+  "id": "board.ice",
+  "kind": "board",
+  "name": "Ice",
+  "ar": "جليد",
+  "price": 400,
+  "order": 50,
+  "colors": [
+    "#E6F0F6",
+    "#7BA4BC",
+    "#4FC3F7"
+  ]
+}

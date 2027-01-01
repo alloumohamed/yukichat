@@ -1,0 +1,13 @@
+{
+  "id": "board.graphite",
+  "kind": "board",
+  "name": "Graphite",
+  "ar": "غرافيت",
+  "price": 500,
+  "order": 110,
+  "colors": [
+    "#CACDD2",
+    "#5B606A",
+    "#6FB1FF"
+  ]
+}

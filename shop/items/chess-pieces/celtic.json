@@ -1,0 +1,12 @@
+{
+  "id": "pieces.celtic",
+  "kind": "pieces",
+  "name": "Celtic",
+  "ar": "سلتية",
+  "about": "By Maurizio Monge, from lichess (MIT).",
+  "aboutAr": "من تصميم Maurizio Monge، من lichess (MIT).",
+  "price": 700,
+  "order": 20,
+  "new": "2027-03-01",
+  "folder": "pieces-celtic"
+}

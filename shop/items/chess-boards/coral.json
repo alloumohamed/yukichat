@@ -1,0 +1,13 @@
+{
+  "id": "board.coral",
+  "kind": "board",
+  "name": "Coral",
+  "ar": "مرجان",
+  "price": 500,
+  "order": 80,
+  "colors": [
+    "#FBE8DE",
+    "#D8705A",
+    "#FFD166"
+  ]
+}

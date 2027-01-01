@@ -1,0 +1,12 @@
+{
+  "id": "pieces.papercut",
+  "kind": "pieces",
+  "name": "Papercut",
+  "ar": "قص الورق",
+  "about": "By Nikolay Anzarov, from lichess (CC BY 4.0).",
+  "aboutAr": "من تصميم Nikolay Anzarov، من lichess (CC BY 4.0).",
+  "price": 900,
+  "order": 60,
+  "new": "2027-03-01",
+  "folder": "pieces-papercut"
+}

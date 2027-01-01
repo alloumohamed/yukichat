@@ -1,0 +1,13 @@
+{
+  "id": "board.mint",
+  "kind": "board",
+  "name": "Mint",
+  "ar": "نعناع",
+  "price": 400,
+  "order": 70,
+  "colors": [
+    "#EAF7F0",
+    "#57AE89",
+    "#FFE066"
+  ]
+}

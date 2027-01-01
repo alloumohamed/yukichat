@@ -1,0 +1,13 @@
+{
+  "id": "board.walnut",
+  "kind": "board",
+  "name": "Walnut",
+  "ar": "جوز",
+  "price": 400,
+  "order": 40,
+  "colors": [
+    "#E9D0A8",
+    "#8A5834",
+    "#E8C33A"
+  ]
+}
