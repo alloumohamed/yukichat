@@ -1,0 +1,24 @@
+{
+  "id": "stickers.gojo",
+  "kind": "stickers",
+  "name": "Gojo Reactions",
+  "ar": "ردود فعل غوجو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 300,
+  "pictures": [
+    "gojo/peace.webp",
+    "gojo/reveal.webp",
+    "gojo/shades.webp",
+    "gojo/laugh.webp",
+    "gojo/love.webp",
+    "gojo/shock.webp",
+    "gojo/cry.webp",
+    "gojo/angry.webp",
+    "gojo/sleep.webp",
+    "gojo/infinity.webp",
+    "gojo/mochi.webp",
+    "gojo/wink.webp"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "badge.gojo",
+  "kind": "badge",
+  "name": "Gojo Satoru",
+  "ar": "غوجو ساتورو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 300,
+  "picture": "gojo/badge.webp"
+}
