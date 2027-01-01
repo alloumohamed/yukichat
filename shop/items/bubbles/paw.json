@@ -1,0 +1,10 @@
+{
+  "id": "bubble.paw",
+  "kind": "bubble",
+  "name": "Paws",
+  "ar": "مخالب",
+  "price": 400,
+  "order": 80,
+  "colors": ["#8A6242", "#6B4830", "#F2D3B3"],
+  "art": "paw"
+}

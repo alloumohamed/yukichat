@@ -1,0 +1,10 @@
+{
+  "id": "cue.ice",
+  "kind": "cue",
+  "name": "Ice",
+  "ar": "جليد",
+  "price": 700,
+  "order": 50,
+  "colors": ["#EAF8FF", "#4FB4E8", "#FFFFFF"],
+  "fx": "diamonds"
+}

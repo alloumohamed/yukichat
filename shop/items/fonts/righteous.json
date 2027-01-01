@@ -1,0 +1,10 @@
+{
+  "id": "font.righteous",
+  "kind": "font",
+  "name": "Retro",
+  "ar": "كلاسيكي",
+  "price": 400,
+  "order": 50,
+  "font": "righteous",
+  "file": "righteous.ttf"
+}

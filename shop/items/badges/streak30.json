@@ -1,0 +1,12 @@
+{
+  "id": "badge.streak30",
+  "kind": "badge",
+  "name": "Loyal",
+  "ar": "وفيّ",
+  "about": "For people with a streak of 30 days.",
+  "aboutAr": "لمن لديه سلسلة 30 يومًا.",
+  "free": true,
+  "streak": 30,
+  "order": 110,
+  "emoji": "🏅"
+}

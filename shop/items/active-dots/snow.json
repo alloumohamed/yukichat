@@ -1,0 +1,9 @@
+{
+  "id": "dot.snow",
+  "kind": "dot",
+  "name": "Snow",
+  "ar": "ثلج",
+  "price": 300,
+  "order": 50,
+  "colors": ["#F2F6FA"]
+}

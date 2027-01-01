@@ -1,0 +1,11 @@
+{
+  "id": "profile.haunted",
+  "kind": "profile",
+  "name": "Haunted night",
+  "ar": "ليلة مسكونة",
+  "who": "team",
+  "price": 1500,
+  "order": 90,
+  "colors": ["#1C1926", "#060509"],
+  "fx": "ghosts"
+}

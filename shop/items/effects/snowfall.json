@@ -1,0 +1,11 @@
+{
+  "id": "effect.snowfall",
+  "kind": "effect",
+  "name": "Snowfall",
+  "ar": "تساقط الثلج",
+  "price": 800,
+  "order": 40,
+  "layers": [
+    { "type": "many", "shape": "snow", "colors": ["#CFEFFF", "#8FD3FF"], "count": 26, "size": 5, "move": "fall", "speed": 8 }
+  ]
+}

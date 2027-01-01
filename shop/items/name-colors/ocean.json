@@ -1,0 +1,9 @@
+{
+  "id": "color.ocean",
+  "kind": "color",
+  "name": "Ocean",
+  "ar": "محيط",
+  "price": 500,
+  "order": 60,
+  "colors": ["#1899C9", "#4A6BFF"]
+}

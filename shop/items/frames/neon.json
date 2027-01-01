@@ -1,0 +1,9 @@
+{
+  "id": "frame.neon",
+  "kind": "frame",
+  "name": "Neon",
+  "ar": "نيون",
+  "price": 600,
+  "order": 40,
+  "colors": ["#FF4FD8", "#7A5CFF", "#29D9FF"]
+}

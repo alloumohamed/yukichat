@@ -1,0 +1,11 @@
+{
+  "id": "profile.batcave",
+  "kind": "profile",
+  "name": "Bat cave",
+  "ar": "كهف الخفافيش",
+  "who": "team",
+  "price": 1500,
+  "order": 100,
+  "colors": ["#1D1216", "#070405"],
+  "fx": "bats"
+}

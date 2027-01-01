@@ -1,0 +1,9 @@
+{
+  "id": "frame.leaf",
+  "kind": "frame",
+  "name": "Leaf",
+  "ar": "ورقة شجر",
+  "price": 400,
+  "order": 20,
+  "colors": ["#8BE27A", "#14915F"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bubble.harvest",
+  "kind": "bubble",
+  "name": "Harvest moon",
+  "ar": "قمر الحصاد",
+  "who": "orange",
+  "order": 200,
+  "colors": ["#140B08", "#4A2410", "#FFC27A"],
+  "art": "harvest"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bubble.bunny",
+  "kind": "bubble",
+  "name": "Bunny",
+  "ar": "أرنب",
+  "price": 600,
+  "order": 20,
+  "colors": ["#D9578F", "#B93C74", "#FFD3E4"],
+  "art": "bunny"
+}

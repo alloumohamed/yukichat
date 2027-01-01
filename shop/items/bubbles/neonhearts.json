@@ -1,0 +1,17 @@
+{
+  "id": "bubble.neonhearts",
+  "kind": "bubble",
+  "name": "Neon hearts",
+  "ar": "قلوب نيون",
+  "price": 900,
+  "order": 220,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#5A1560", "#2E0F45"],
+  "text": "#FFE9F7",
+  "voice": "#FF8FD2",
+  "layers": [
+    { "type": "pattern", "shape": "heart", "neon": true, "colors": ["#FF3DB8", "#FF7AD0"], "size": 14, "strength": 24, "move": "float" },
+    { "type": "picture", "picture": "neon/heart.webp", "at": "topright", "size": 30, "front": true, "when": "first", "move": "pulse" }
+  ]
+}

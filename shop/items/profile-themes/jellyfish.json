@@ -1,0 +1,16 @@
+{
+  "id": "profile.jellyfish",
+  "kind": "profile",
+  "name": "Neon garden",
+  "ar": "حديقة نيون",
+  "price": 1600,
+  "order": 220,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#062A3A", "#08091F"],
+  "layers": [
+    { "type": "glow", "colors": ["#22E6FF", "#4D7CFF"], "at": "topright", "size": 120, "strength": 45, "move": "pulse", "speed": 2 },
+    { "type": "glow", "colors": ["#FF3DB8", "#9B5CFF"], "at": "bottomleft", "size": 130, "strength": 45, "move": "pulse", "speed": 3 },
+    { "type": "many", "pictures": ["neon/butterfly.webp", "neon/star.webp", "neon/heart.webp"], "count": 12, "size": 11, "move": "rise", "strength": 62, "speed": 2 }
+  ]
+}

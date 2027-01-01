@@ -1,0 +1,9 @@
+{
+  "id": "frame.rainbow",
+  "kind": "frame",
+  "name": "Rainbow",
+  "ar": "قوس قزح",
+  "price": 1200,
+  "order": 60,
+  "colors": ["#EB4B4B", "#FFB52E", "#2FC26E", "#2E8BFF", "#A05CF0"]
+}

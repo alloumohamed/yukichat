@@ -1,0 +1,15 @@
+{
+  "id": "cards.neoncat",
+  "kind": "cards",
+  "name": "Neon cat",
+  "ar": "قطة نيون",
+  "price": 900,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#24104A", "#0B0A1E"],
+  "layers": [
+    { "type": "pattern", "shape": "spark", "colors": ["#FF3DB8", "#22E6FF"], "size": 9, "strength": 35 },
+    { "type": "picture", "picture": "neon/cat.webp", "size": 92 }
+  ]
+}

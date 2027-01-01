@@ -1,0 +1,15 @@
+{
+  "id": "frame.neonking",
+  "kind": "frame",
+  "name": "Neon crown",
+  "ar": "تاج نيون",
+  "price": 1500,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#FFE14D", "#FF3DB8"],
+  "layers": [
+    { "type": "border", "colors": ["#FFE14D", "#FF9A3D", "#FF3DB8"], "neon": true, "move": "spin", "speed": 3 },
+    { "type": "picture", "picture": "neon/crown.webp", "at": "top", "size": 38, "y": -3, "front": true, "when": "big", "move": "float", "speed": 3 }
+  ]
+}

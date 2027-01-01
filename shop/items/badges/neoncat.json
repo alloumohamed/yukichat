@@ -1,0 +1,13 @@
+{
+  "id": "badge.neoncat",
+  "kind": "badge",
+  "name": "Neon cat",
+  "ar": "قطة نيون",
+  "price": 900,
+  "order": 40,
+  "in": "neon",
+  "new": "2027-03-01",
+  "picture": "neon/cat.webp",
+  "move": "swing",
+  "speed": 4
+}

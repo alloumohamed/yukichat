@@ -1,0 +1,11 @@
+{
+  "id": "effect.confetti",
+  "kind": "effect",
+  "name": "Confetti",
+  "ar": "قصاصات ملونة",
+  "price": 800,
+  "order": 30,
+  "layers": [
+    { "type": "many", "shape": "diamond", "colors": ["#FF4D6D", "#FFC93D", "#35D07F", "#3DA5FF", "#A05CFF"], "count": 30, "size": 4, "move": "fall", "speed": 10 }
+  ]
+}

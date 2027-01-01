@@ -1,0 +1,10 @@
+{
+  "id": "cue.flame",
+  "kind": "cue",
+  "name": "Flames",
+  "ar": "لهب",
+  "price": 1000,
+  "order": 70,
+  "colors": ["#2B2026", "#D9251D", "#FFC531"],
+  "fx": "flames"
+}

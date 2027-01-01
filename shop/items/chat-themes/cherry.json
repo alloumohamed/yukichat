@@ -1,0 +1,9 @@
+{
+  "id": "theme.cherry",
+  "kind": "theme",
+  "name": "Cherry",
+  "ar": "كرزي",
+  "price": 700,
+  "order": 50,
+  "colors": ["#D92C5B", "#7A1F5C"]
+}

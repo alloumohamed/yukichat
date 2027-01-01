@@ -1,0 +1,16 @@
+{
+  "id": "profile.synthwave",
+  "kind": "profile",
+  "name": "Synthwave",
+  "ar": "موجة الثمانينات",
+  "price": 1800,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#2A0F52", "#0A0420"],
+  "layers": [
+    { "type": "many", "shape": "dot", "colors": ["#FFFFFF"], "count": 26, "size": 1, "move": "twinkle", "strength": 70 },
+    { "type": "sun", "colors": ["#FFE14D", "#FF7A3D", "#FF3DB8"], "at": "topright", "x": -2, "y": 4, "size": 44, "strength": 46 },
+    { "type": "grid", "colors": ["#22E6FF", "#9B5CFF"], "y": 24, "strength": 70, "speed": 3 }
+  ]
+}

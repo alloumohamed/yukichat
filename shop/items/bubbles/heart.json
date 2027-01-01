@@ -1,0 +1,10 @@
+{
+  "id": "bubble.heart",
+  "kind": "bubble",
+  "name": "Hearts",
+  "ar": "قلوب",
+  "price": 500,
+  "order": 30,
+  "colors": ["#DE3F6E", "#B3265A", "#FFC2D4"],
+  "art": "heart"
+}

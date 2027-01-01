@@ -1,0 +1,12 @@
+{
+  "id": "cue.laser",
+  "kind": "cue",
+  "name": "Laser",
+  "ar": "ليزر",
+  "price": 1400,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#1A1030", "#2B0F4A", "#FF3DB8"],
+  "fx": "rings"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "color.grape",
+  "kind": "color",
+  "name": "Grape",
+  "ar": "عنبي",
+  "price": 200,
+  "order": 40,
+  "colors": ["#9A5CF0"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "dot.coral",
+  "kind": "dot",
+  "name": "Coral",
+  "ar": "مرجاني",
+  "price": 200,
+  "order": 20,
+  "colors": ["#FF5A52"]
+}

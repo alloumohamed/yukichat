@@ -1,0 +1,11 @@
+{
+  "id": "dot.neonlime",
+  "kind": "dot",
+  "name": "Neon lime",
+  "ar": "نيون ليموني",
+  "price": 400,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#D8FF3D", "#3DFF8B"]
+}

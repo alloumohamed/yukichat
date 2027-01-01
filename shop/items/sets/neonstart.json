@@ -1,0 +1,11 @@
+{
+  "id": "set.neonstart",
+  "kind": "set",
+  "name": "Neon starter set",
+  "ar": "مجموعة نيون للبداية",
+  "price": 2400,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "items": ["bubble.neontube", "frame.neonking", "badge.crown"]
+}

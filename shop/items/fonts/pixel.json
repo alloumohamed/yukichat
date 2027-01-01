@@ -1,0 +1,11 @@
+{
+  "id": "font.pixel",
+  "kind": "font",
+  "name": "Pixel",
+  "ar": "بكسل",
+  "price": 500,
+  "order": 80,
+  "font": "pixel",
+  "file": "pixel.ttf",
+  "size": 70
+}

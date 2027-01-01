@@ -1,0 +1,10 @@
+{
+  "id": "bubble.foxears",
+  "kind": "bubble",
+  "name": "Fox ears",
+  "ar": "أذنا ثعلب",
+  "who": "orange",
+  "order": 180,
+  "colors": ["#140B08", "#4A2410", "#FFC27A"],
+  "art": "fox"
+}

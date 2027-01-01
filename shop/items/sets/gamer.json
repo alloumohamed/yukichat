@@ -1,0 +1,9 @@
+{
+  "id": "set.gamer",
+  "kind": "set",
+  "name": "Player set",
+  "ar": "مجموعة اللاعب",
+  "price": 2700,
+  "order": 20,
+  "items": ["board.neon", "cards.neoncat", "dice.neon", "cue.laser"]
+}

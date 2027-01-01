@@ -1,0 +1,9 @@
+{
+  "id": "dot.gold",
+  "kind": "dot",
+  "name": "Gold",
+  "ar": "ذهبي",
+  "price": 500,
+  "order": 60,
+  "colors": ["#FFD54A", "#E08A00"]
+}

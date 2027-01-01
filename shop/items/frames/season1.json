@@ -1,0 +1,10 @@
+{
+  "id": "frame.season1",
+  "kind": "frame",
+  "name": "Champion",
+  "ar": "البطل",
+  "who": "season",
+  "order": 190,
+  "colors": ["#FFF3B0", "#F5B301", "#FFF9DC", "#C27A00"],
+  "fx": "spin"
+}

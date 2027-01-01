@@ -1,0 +1,10 @@
+{
+  "id": "profile.winter",
+  "kind": "profile",
+  "name": "Winter",
+  "ar": "شتاء",
+  "price": 900,
+  "order": 10,
+  "colors": ["#1D4E89", "#0B2545"],
+  "fx": "snow"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "frame.season2",
+  "kind": "frame",
+  "name": "Second place",
+  "ar": "المركز الثاني",
+  "who": "season",
+  "order": 200,
+  "colors": ["#FFFFFF", "#9FB2C6", "#F2F6FA", "#6F8296"],
+  "fx": "spin"
+}

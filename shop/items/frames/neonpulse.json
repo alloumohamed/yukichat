@@ -1,0 +1,15 @@
+{
+  "id": "frame.neonpulse",
+  "kind": "frame",
+  "name": "Electric",
+  "ar": "كهرباء",
+  "price": 1200,
+  "order": 230,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#22E6FF", "#4D7CFF"],
+  "layers": [
+    { "type": "border", "colors": ["#22E6FF", "#FFFFFF", "#4D7CFF", "#22E6FF"], "neon": true, "move": "spin", "speed": 8, "width": 1.2 },
+    { "type": "picture", "picture": "neon/bolt.webp", "at": "right", "size": 34, "front": true, "when": "big", "move": "twinkle", "speed": 6 }
+  ]
+}

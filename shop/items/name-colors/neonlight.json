@@ -1,0 +1,13 @@
+{
+  "id": "color.neonlight",
+  "kind": "color",
+  "name": "Neon light",
+  "ar": "ضوء نيون",
+  "price": 1200,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#F02FAE", "#8A4DFF", "#1B9BE0"],
+  "glow": "#FF3DB8",
+  "fx": "flow"
+}

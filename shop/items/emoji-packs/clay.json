@@ -1,0 +1,10 @@
+{
+  "id": "pack.clay",
+  "kind": "pack",
+  "name": "Clay emoji",
+  "ar": "رموز من الطين",
+  "price": 3000,
+  "order": 20,
+  "colors": ["#E9C74A", "#A8651E"],
+  "file": "clay-1.ttf"
+}

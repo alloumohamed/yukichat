@@ -1,0 +1,16 @@
+{
+  "id": "frame.neonfly",
+  "kind": "frame",
+  "name": "Butterfly",
+  "ar": "فراشة",
+  "price": 1500,
+  "order": 220,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#FF3DB8", "#9B5CFF"],
+  "layers": [
+    { "type": "border", "colors": ["#FF3DB8", "#9B5CFF", "#22E6FF"], "neon": true, "width": 1.1 },
+    { "type": "picture", "picture": "neon/butterfly.webp", "at": "bottomright", "size": 40, "front": true, "when": "big", "move": "pulse", "speed": 7 },
+    { "type": "picture", "picture": "neon/butterfly.webp", "at": "topleft", "size": 24, "turn": -25, "front": true, "when": "big", "move": "pulse", "speed": 8 }
+  ]
+}

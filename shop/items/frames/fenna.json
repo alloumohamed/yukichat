@@ -1,0 +1,10 @@
+{
+  "id": "frame.fenna",
+  "kind": "frame",
+  "name": "Kurumi",
+  "ar": "كورومي",
+  "who": "orange",
+  "order": 160,
+  "colors": ["#FF9A3D", "#FFC27A", "#FFD27A"],
+  "fx": "fenna"
+}

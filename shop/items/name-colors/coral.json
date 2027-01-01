@@ -1,0 +1,9 @@
+{
+  "id": "color.coral",
+  "kind": "color",
+  "name": "Coral",
+  "ar": "مرجاني",
+  "price": 200,
+  "order": 30,
+  "colors": ["#F0574F"]
+}

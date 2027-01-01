@@ -1,0 +1,9 @@
+{
+  "id": "cloth.sand",
+  "kind": "cloth",
+  "name": "Desert",
+  "ar": "صحراء",
+  "price": 700,
+  "order": 60,
+  "colors": ["#B58B5C", "#4A2F1A"]
+}

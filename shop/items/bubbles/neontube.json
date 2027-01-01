@@ -1,0 +1,14 @@
+{
+  "id": "bubble.neontube",
+  "kind": "bubble",
+  "name": "Neon tube",
+  "ar": "أنبوب نيون",
+  "price": 900,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#1B1030", "#0E0A1C"],
+  "text": "#FFFFFF",
+  "voice": "#FF7AD0",
+  "border": {"colors": ["#FF3DB8", "#9B5CFF", "#22E6FF"], "neon": true, "width": 1.6, "move": "spin", "speed": 3}
+}

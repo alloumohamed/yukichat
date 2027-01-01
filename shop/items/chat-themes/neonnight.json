@@ -1,0 +1,16 @@
+{
+  "id": "theme.neonnight",
+  "kind": "theme",
+  "name": "Neon night",
+  "ar": "ليلة نيون",
+  "price": 900,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#B51FA8", "#3D2BD6"],
+  "layers": [
+    { "type": "glow", "colors": ["#FF3DB8", "#9B5CFF"], "at": "topright", "size": 120, "strength": 34 },
+    { "type": "glow", "colors": ["#22E6FF", "#4D7CFF"], "at": "bottomleft", "size": 130, "strength": 30 },
+    { "type": "pattern", "pictures": ["neon/heart.webp", "neon/star.webp", "neon/bolt.webp", "neon/planet.webp"], "size": 13, "strength": 9 }
+  ]
+}

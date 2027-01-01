@@ -1,0 +1,10 @@
+{
+  "id": "profile.stars",
+  "kind": "profile",
+  "name": "Starry night",
+  "ar": "ليلة نجوم",
+  "price": 900,
+  "order": 30,
+  "colors": ["#2B2F77", "#0B0D2A"],
+  "fx": "stars"
+}

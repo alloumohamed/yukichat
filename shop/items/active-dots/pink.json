@@ -1,0 +1,9 @@
+{
+  "id": "dot.pink",
+  "kind": "dot",
+  "name": "Pink",
+  "ar": "وردي",
+  "price": 200,
+  "order": 40,
+  "colors": ["#FF4FA3"]
+}

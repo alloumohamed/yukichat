@@ -1,0 +1,9 @@
+{
+  "id": "dot.fire",
+  "kind": "dot",
+  "name": "Fire",
+  "ar": "نار",
+  "price": 500,
+  "order": 70,
+  "colors": ["#FFC93D", "#F0323D"]
+}

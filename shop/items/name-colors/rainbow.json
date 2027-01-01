@@ -1,0 +1,9 @@
+{
+  "id": "color.rainbow",
+  "kind": "color",
+  "name": "Rainbow",
+  "ar": "قوس قزح",
+  "price": 1200,
+  "order": 90,
+  "colors": ["#EB4B4B", "#D98A00", "#1BA35C", "#2E8BFF", "#A05CF0"]
+}

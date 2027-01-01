@@ -1,0 +1,29 @@
+{
+  "banner": {
+    "show": true,
+    "title": "Neon has arrived",
+    "titleAr": "وصل النيون",
+    "text": "Bubbles, frames, badges and more that glow",
+    "textAr": "فقاعات وإطارات وشارات والمزيد، كلها تتوهج",
+    "colors": ["#7A1FD1", "#12063A"],
+    "layers": [
+      { "type": "glow", "colors": ["#FF3DB8", "#9B5CFF"], "at": "topright", "size": 130, "strength": 70 },
+      { "type": "picture", "picture": "neon/planet.webp", "at": "right", "size": 80, "move": "float" }
+    ],
+    "open": "neon",
+    "until": "2027-03-01"
+  },
+  "featured": ["bubble.neontube", "frame.neonking", "profile.synthwave", "set.neonstart", "effect.hearts"],
+  "sections": [
+    { "id": "neon", "name": "Neon", "ar": "نيون", "emoji": "✨" },
+    { "id": "bubble", "name": "Bubbles", "ar": "فقاعات" },
+    { "id": "frame", "name": "Frames", "ar": "إطارات" },
+    { "id": "badge", "name": "Badges", "ar": "شارات" },
+    { "id": "color", "name": "Name colours", "ar": "ألوان الاسم" },
+    { "id": "font", "name": "Fonts", "ar": "خطوط" },
+    { "id": "profile", "name": "Profile themes", "ar": "مظاهر الملف" },
+    { "id": "theme", "name": "Chat themes", "ar": "مظاهر الدردشة" },
+    { "id": "effect", "name": "Effects", "ar": "تأثيرات" },
+    { "id": "set", "name": "Sets", "ar": "مجموعات" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "theme.lagoon",
+  "kind": "theme",
+  "name": "Lagoon",
+  "ar": "بحيرة",
+  "price": 500,
+  "order": 30,
+  "colors": ["#0E8FB3", "#0D7F6B"]
+}

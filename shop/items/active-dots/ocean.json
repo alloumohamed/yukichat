@@ -1,0 +1,9 @@
+{
+  "id": "dot.ocean",
+  "kind": "dot",
+  "name": "Ocean",
+  "ar": "محيط",
+  "price": 500,
+  "order": 80,
+  "colors": ["#29D9FF", "#2E5BFF"]
+}

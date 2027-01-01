@@ -1,0 +1,13 @@
+{
+  "id": "badge.bolt",
+  "kind": "badge",
+  "name": "Bolt",
+  "ar": "برق",
+  "price": 700,
+  "order": 60,
+  "in": "neon",
+  "new": "2027-03-01",
+  "picture": "neon/bolt.webp",
+  "move": "twinkle",
+  "speed": 4
+}

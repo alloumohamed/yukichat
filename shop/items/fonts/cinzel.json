@@ -1,0 +1,10 @@
+{
+  "id": "font.cinzel",
+  "kind": "font",
+  "name": "Royal",
+  "ar": "ملكي",
+  "price": 700,
+  "order": 100,
+  "font": "cinzel",
+  "file": "cinzel.ttf"
+}

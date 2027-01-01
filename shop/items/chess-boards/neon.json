@@ -1,0 +1,11 @@
+{
+  "id": "board.neon",
+  "kind": "board",
+  "name": "Neon",
+  "ar": "نيون",
+  "price": 900,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#A79BFF", "#5A46C8", "#FF3DB8"]
+}

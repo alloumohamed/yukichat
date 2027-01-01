@@ -1,0 +1,9 @@
+{
+  "id": "cloth.rose",
+  "kind": "cloth",
+  "name": "Rose",
+  "ar": "وردي",
+  "price": 700,
+  "order": 50,
+  "colors": ["#D2568F", "#6B1F47"]
+}

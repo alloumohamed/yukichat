@@ -1,0 +1,9 @@
+{
+  "id": "frame.gold",
+  "kind": "frame",
+  "name": "Gold",
+  "ar": "ذهبي",
+  "price": 900,
+  "order": 50,
+  "colors": ["#FFE48A", "#D99A00", "#FFF0B8", "#B87400"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "cue.candy",
+  "kind": "cue",
+  "name": "Candy",
+  "ar": "حلوى",
+  "price": 500,
+  "order": 40,
+  "colors": ["#FFF2F7", "#F0569B", "#FFFFFF"],
+  "fx": "stripes"
+}

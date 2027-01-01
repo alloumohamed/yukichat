@@ -1,0 +1,10 @@
+{
+  "id": "cue.ocean",
+  "kind": "cue",
+  "name": "Ocean",
+  "ar": "محيط",
+  "price": 400,
+  "order": 30,
+  "colors": ["#DCE9F2", "#1763B5", "#6FE0FF"],
+  "fx": "rings"
+}

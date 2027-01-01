@@ -1,0 +1,11 @@
+{
+  "id": "frame.phantom",
+  "kind": "frame",
+  "name": "Phantom",
+  "ar": "طيف",
+  "who": "team",
+  "price": 1000,
+  "order": 140,
+  "colors": ["#15131C", "#8C80C4", "#15131C", "#EFEBFF"],
+  "fx": "spin"
+}

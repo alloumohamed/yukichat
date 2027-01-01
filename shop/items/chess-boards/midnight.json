@@ -1,0 +1,9 @@
+{
+  "id": "board.midnight",
+  "kind": "board",
+  "name": "Midnight",
+  "ar": "منتصف الليل",
+  "price": 600,
+  "order": 30,
+  "colors": ["#8FA0C4", "#3B4A70", "#FFD34D"]
+}

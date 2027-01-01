@@ -1,0 +1,18 @@
+{
+  "id": "bubble.neoncat",
+  "kind": "bubble",
+  "name": "Neon cat",
+  "ar": "قطة نيون",
+  "price": 1000,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#101A33", "#0B1020"],
+  "text": "#EAFBFF",
+  "voice": "#22E6FF",
+  "pattern": ["neon/paw.webp"],
+  "strength": 26,
+  "size": 20,
+  "top": "neon/ears.webp",
+  "border": {"colors": ["#22E6FF", "#4D7CFF"], "neon": true, "width": 1.2}
+}

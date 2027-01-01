@@ -1,0 +1,10 @@
+{
+  "id": "profile.love",
+  "kind": "profile",
+  "name": "Love story",
+  "ar": "قصة حب",
+  "price": 1000,
+  "order": 60,
+  "colors": ["#B3265A", "#3D0F2B"],
+  "fx": "hearts"
+}

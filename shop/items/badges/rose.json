@@ -1,0 +1,9 @@
+{
+  "id": "badge.rose",
+  "kind": "badge",
+  "name": "Rose",
+  "ar": "وردة",
+  "price": 300,
+  "order": 100,
+  "emoji": "🌹"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bubble.fenna",
+  "kind": "bubble",
+  "name": "Kurumi",
+  "ar": "كورومي",
+  "who": "orange",
+  "order": 170,
+  "colors": ["#140B08", "#4A2410", "#FFC27A"],
+  "art": "fenna"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "frame.eclipse",
+  "kind": "frame",
+  "name": "Eclipse",
+  "ar": "كسوف",
+  "who": "team",
+  "price": 1000,
+  "order": 150,
+  "colors": ["#F1EDFF", "#4A4460"],
+  "fx": "pulse"
+}

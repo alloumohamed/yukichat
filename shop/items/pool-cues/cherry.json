@@ -1,0 +1,9 @@
+{
+  "id": "cue.cherry",
+  "kind": "cue",
+  "name": "Cherry wood",
+  "ar": "خشب الكرز",
+  "price": 300,
+  "order": 10,
+  "colors": ["#E8C392", "#8E1F2F", "#F3DDB0"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bubble.cloud",
+  "kind": "bubble",
+  "name": "Clouds",
+  "ar": "غيوم",
+  "price": 400,
+  "order": 90,
+  "colors": ["#4483D2", "#3566B5", "#FFFFFF"],
+  "art": "cloud"
+}

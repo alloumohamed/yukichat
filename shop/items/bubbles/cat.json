@@ -1,0 +1,10 @@
+{
+  "id": "bubble.cat",
+  "kind": "bubble",
+  "name": "Cat",
+  "ar": "قطة",
+  "price": 600,
+  "order": 10,
+  "colors": ["#D9682A", "#B84E1B", "#FFD9B8"],
+  "art": "cat"
+}

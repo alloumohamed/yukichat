@@ -1,0 +1,10 @@
+{
+  "id": "profile.autumn",
+  "kind": "profile",
+  "name": "Autumn night",
+  "ar": "ليلة خريفية",
+  "who": "orange",
+  "order": 120,
+  "colors": ["#6B2A0C", "#120705"],
+  "fx": "autumn"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "badge.planet",
+  "kind": "badge",
+  "name": "Planet",
+  "ar": "كوكب",
+  "price": 900,
+  "order": 20,
+  "in": "neon",
+  "new": "2027-03-01",
+  "picture": "neon/planet.webp",
+  "move": "float",
+  "speed": 4
+}

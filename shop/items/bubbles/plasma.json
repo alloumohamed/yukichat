@@ -1,0 +1,16 @@
+{
+  "id": "bubble.plasma",
+  "kind": "bubble",
+  "name": "Plasma",
+  "ar": "بلازما",
+  "price": 1200,
+  "order": 230,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#5B2BE0", "#C01F8F"],
+  "text": "#FFFFFF",
+  "layers": [
+    { "type": "fill", "colors": ["#3A1FD6", "#B01FA0", "#0E6FD0"], "turn": 60, "move": "flow", "speed": 3 },
+    { "type": "many", "shape": "spark", "colors": ["#FFFFFF", "#FFE14D"], "count": 10, "size": 9, "move": "twinkle", "strength": 60 }
+  ]
+}

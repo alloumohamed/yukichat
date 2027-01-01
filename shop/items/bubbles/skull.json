@@ -1,0 +1,11 @@
+{
+  "id": "bubble.skull",
+  "kind": "bubble",
+  "name": "Skulls",
+  "ar": "جماجم",
+  "who": "team",
+  "price": 800,
+  "order": 140,
+  "colors": ["#08080C", "#23212C", "#E9E5F6"],
+  "art": "skull"
+}

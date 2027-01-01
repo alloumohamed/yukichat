@@ -1,0 +1,13 @@
+{
+  "id": "badge.butterfly",
+  "kind": "badge",
+  "name": "Butterfly",
+  "ar": "فراشة",
+  "price": 900,
+  "order": 30,
+  "in": "neon",
+  "new": "2027-03-01",
+  "picture": "neon/butterfly.webp",
+  "move": "pulse",
+  "speed": 4
+}

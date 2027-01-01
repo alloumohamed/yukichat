@@ -1,0 +1,9 @@
+{
+  "id": "dice.night",
+  "kind": "dice",
+  "name": "Black and gold",
+  "ar": "أسود وذهبي",
+  "price": 900,
+  "order": 30,
+  "colors": ["#1C1D24", "#FFD45A"]
+}

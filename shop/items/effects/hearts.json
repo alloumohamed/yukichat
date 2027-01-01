@@ -1,0 +1,13 @@
+{
+  "id": "effect.hearts",
+  "kind": "effect",
+  "name": "Neon hearts",
+  "ar": "قلوب نيون",
+  "price": 1200,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "layers": [
+    { "type": "many", "pictures": ["neon/heart.webp"], "count": 20, "size": 12, "move": "rise", "speed": 10 }
+  ]
+}

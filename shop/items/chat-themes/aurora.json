@@ -1,0 +1,9 @@
+{
+  "id": "theme.aurora",
+  "kind": "theme",
+  "name": "Aurora",
+  "ar": "شفق",
+  "price": 500,
+  "order": 10,
+  "colors": ["#12A58C", "#6A4DF0"]
+}

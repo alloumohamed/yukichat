@@ -1,0 +1,10 @@
+{
+  "id": "cue.gold",
+  "kind": "cue",
+  "name": "Gold",
+  "ar": "ذهبي",
+  "price": 2000,
+  "order": 100,
+  "colors": ["#FFE9A8", "#C98A12", "#FFF8DC"],
+  "fx": "diamonds"
+}

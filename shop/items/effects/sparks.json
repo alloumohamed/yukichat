@@ -1,0 +1,13 @@
+{
+  "id": "effect.sparks",
+  "kind": "effect",
+  "name": "Sparks",
+  "ar": "شرارات",
+  "price": 1000,
+  "order": 20,
+  "in": "neon",
+  "new": "2027-03-01",
+  "layers": [
+    { "type": "many", "shape": "spark", "colors": ["#FFE14D", "#22E6FF", "#FF3DB8", "#FFFFFF"], "count": 30, "size": 7, "move": "twinkle", "speed": 6 }
+  ]
+}

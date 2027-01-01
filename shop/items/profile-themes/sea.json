@@ -1,0 +1,10 @@
+{
+  "id": "profile.sea",
+  "kind": "profile",
+  "name": "Deep sea",
+  "ar": "أعماق البحر",
+  "price": 1000,
+  "order": 50,
+  "colors": ["#0E7490", "#08263F"],
+  "fx": "bubbles"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "frame.ice",
+  "kind": "frame",
+  "name": "Ice",
+  "ar": "جليد",
+  "price": 400,
+  "order": 10,
+  "colors": ["#7FD8FF", "#2E8BFF"]
+}

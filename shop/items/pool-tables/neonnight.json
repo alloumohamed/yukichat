@@ -1,0 +1,11 @@
+{
+  "id": "cloth.neonnight",
+  "kind": "cloth",
+  "name": "Neon night",
+  "ar": "ليلة نيون",
+  "price": 1200,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#3A2BB8", "#8A1F8F"]
+}

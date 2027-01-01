@@ -1,0 +1,11 @@
+{
+  "id": "font.lalezar",
+  "kind": "font",
+  "name": "Poster",
+  "ar": "ملصق عريض",
+  "price": 300,
+  "order": 30,
+  "font": "lalezar",
+  "file": "lalezar.ttf",
+  "size": 110
+}

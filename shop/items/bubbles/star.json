@@ -1,0 +1,10 @@
+{
+  "id": "bubble.star",
+  "kind": "bubble",
+  "name": "Night sky",
+  "ar": "سماء الليل",
+  "price": 500,
+  "order": 40,
+  "colors": ["#4A4FD0", "#2B2E86", "#FFE07A"],
+  "art": "star"
+}

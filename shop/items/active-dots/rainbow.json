@@ -1,0 +1,9 @@
+{
+  "id": "dot.rainbow",
+  "kind": "dot",
+  "name": "Rainbow",
+  "ar": "قوس قزح",
+  "price": 1000,
+  "order": 100,
+  "colors": ["#FF3D4A", "#FFC23D", "#2FD46E", "#2E8BFF", "#B23DFF"]
+}

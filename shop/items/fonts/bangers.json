@@ -1,0 +1,11 @@
+{
+  "id": "font.bangers",
+  "kind": "font",
+  "name": "Comic",
+  "ar": "كوميك",
+  "price": 300,
+  "order": 20,
+  "font": "bangers",
+  "file": "bangers.ttf",
+  "size": 110
+}

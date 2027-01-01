@@ -1,0 +1,12 @@
+{
+  "id": "color.electric",
+  "kind": "color",
+  "name": "Electric",
+  "ar": "كهرباء",
+  "price": 900,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#1496E0", "#16B58F"],
+  "glow": "#22E6FF"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "frame.comet",
+  "kind": "frame",
+  "name": "Comet",
+  "ar": "مذنّب",
+  "price": 1000,
+  "order": 100,
+  "colors": ["#6FE7FF", "#FFFFFF"],
+  "fx": "comet"
+}

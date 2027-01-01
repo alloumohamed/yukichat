@@ -1,0 +1,11 @@
+{
+  "id": "bubble.bat",
+  "kind": "bubble",
+  "name": "Bats",
+  "ar": "خفافيش",
+  "who": "team",
+  "price": 800,
+  "order": 130,
+  "colors": ["#08080C", "#23212C", "#E9E5F6"],
+  "art": "bat"
+}

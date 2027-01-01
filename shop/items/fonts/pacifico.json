@@ -1,0 +1,10 @@
+{
+  "id": "font.pacifico",
+  "kind": "font",
+  "name": "Handwriting",
+  "ar": "خط اليد",
+  "price": 300,
+  "order": 10,
+  "font": "pacifico",
+  "file": "pacifico.ttf"
+}

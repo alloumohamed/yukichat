@@ -1,0 +1,9 @@
+{
+  "id": "dot.candy",
+  "kind": "dot",
+  "name": "Candy",
+  "ar": "حلوى",
+  "price": 500,
+  "order": 90,
+  "colors": ["#FF4FD8", "#7A5CFF"]
+}

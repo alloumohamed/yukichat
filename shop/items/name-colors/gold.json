@@ -1,0 +1,9 @@
+{
+  "id": "color.gold",
+  "kind": "color",
+  "name": "Gold",
+  "ar": "ذهبي",
+  "price": 800,
+  "order": 80,
+  "colors": ["#D99A00", "#C26A00"]
+}

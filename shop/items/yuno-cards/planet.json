@@ -1,0 +1,15 @@
+{
+  "id": "cards.planet",
+  "kind": "cards",
+  "name": "Planet",
+  "ar": "كوكب",
+  "price": 900,
+  "order": 20,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#0E1E4A", "#070A1C"],
+  "layers": [
+    { "type": "many", "shape": "dot", "colors": ["#FFFFFF"], "count": 26, "size": 3, "move": "twinkle" },
+    { "type": "picture", "picture": "neon/planet.webp", "size": 92 }
+  ]
+}

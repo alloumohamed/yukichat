@@ -1,0 +1,16 @@
+{
+  "id": "profile.nightcity",
+  "kind": "profile",
+  "name": "Night city",
+  "ar": "مدينة الليل",
+  "price": 1800,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#160B3A", "#2A0F4A"],
+  "background": "backgrounds/neon-city.webp",
+  "strength": 62,
+  "layers": [
+    { "type": "many", "shape": "spark", "colors": ["#22E6FF", "#FF3DB8", "#FFE14D"], "count": 14, "size": 5, "move": "rise", "strength": 70, "speed": 3 }
+  ]
+}

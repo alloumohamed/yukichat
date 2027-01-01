@@ -1,0 +1,9 @@
+{
+  "id": "cloth.violet",
+  "kind": "cloth",
+  "name": "Violet night",
+  "ar": "ليلة بنفسجية",
+  "price": 700,
+  "order": 40,
+  "colors": ["#7A3FD0", "#1E1238"]
+}

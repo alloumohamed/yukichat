@@ -1,0 +1,10 @@
+{
+  "id": "profile.fireflies",
+  "kind": "profile",
+  "name": "Fireflies",
+  "ar": "يراعات",
+  "price": 1000,
+  "order": 40,
+  "colors": ["#1F6B4A", "#0A2A22"],
+  "fx": "glow"
+}

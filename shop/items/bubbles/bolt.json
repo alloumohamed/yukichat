@@ -1,0 +1,10 @@
+{
+  "id": "bubble.bolt",
+  "kind": "bubble",
+  "name": "Thunder",
+  "ar": "رعد",
+  "price": 600,
+  "order": 100,
+  "colors": ["#565C6C", "#30343F", "#FFD84D"],
+  "art": "bolt"
+}

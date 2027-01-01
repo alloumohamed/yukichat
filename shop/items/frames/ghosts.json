@@ -1,0 +1,11 @@
+{
+  "id": "frame.ghosts",
+  "kind": "frame",
+  "name": "Ghost ring",
+  "ar": "حلقة الأشباح",
+  "who": "team",
+  "price": 1200,
+  "order": 130,
+  "colors": ["#0B0A10", "#CFC7F2", "#F4F1FF"],
+  "fx": "ghosts"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "frame.neonpink",
+  "kind": "frame",
+  "name": "Neon pink",
+  "ar": "نيون وردي",
+  "price": 800,
+  "order": 80,
+  "colors": ["#FF3DDB", "#8A3DFF", "#FF3DDB"],
+  "fx": "spin"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bubble.ghost",
+  "kind": "bubble",
+  "name": "Ghosts",
+  "ar": "أشباح",
+  "who": "team",
+  "price": 800,
+  "order": 120,
+  "colors": ["#08080C", "#23212C", "#E9E5F6"],
+  "art": "ghost"
+}

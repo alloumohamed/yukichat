@@ -1,0 +1,9 @@
+{
+  "id": "dot.sky",
+  "kind": "dot",
+  "name": "Sky",
+  "ar": "سماوي",
+  "price": 200,
+  "order": 10,
+  "colors": ["#2E8BFF"]
+}

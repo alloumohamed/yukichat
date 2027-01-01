@@ -1,0 +1,11 @@
+{
+  "id": "dice.neon",
+  "kind": "dice",
+  "name": "Neon",
+  "ar": "نيون",
+  "price": 600,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#1A1036", "#FF3DB8"]
+}

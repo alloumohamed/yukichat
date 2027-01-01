@@ -1,0 +1,10 @@
+{
+  "id": "bubble.fennapeek",
+  "kind": "bubble",
+  "name": "Kurumi peeks",
+  "ar": "كورومي تطل",
+  "who": "orange",
+  "order": 160,
+  "colors": ["#140B08", "#4A2410", "#FFC27A"],
+  "art": "peek"
+}

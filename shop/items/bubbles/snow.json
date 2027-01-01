@@ -1,0 +1,10 @@
+{
+  "id": "bubble.snow",
+  "kind": "bubble",
+  "name": "Snow",
+  "ar": "ثلج",
+  "price": 500,
+  "order": 50,
+  "colors": ["#2B83C6", "#1F5FA8", "#E4F5FF"],
+  "art": "snow"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bubble.laser",
+  "kind": "bubble",
+  "name": "Laser grid",
+  "ar": "شبكة ليزر",
+  "price": 1100,
+  "order": 240,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#08211F", "#06121A"],
+  "text": "#DFFFF4",
+  "voice": "#3DFF8B",
+  "layers": [
+    { "type": "pattern", "shape": "diamond", "neon": true, "colors": ["#3DFF8B", "#22E6FF"], "size": 13, "strength": 20 },
+    { "type": "shine", "colors": ["#3DFF8B"], "strength": 55, "speed": 3 },
+    { "type": "border", "colors": ["#3DFF8B", "#22E6FF"], "neon": true, "width": 1.1 }
+  ]
+}

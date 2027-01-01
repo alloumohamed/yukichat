@@ -1,0 +1,9 @@
+{
+  "id": "cue.forest",
+  "kind": "cue",
+  "name": "Forest",
+  "ar": "غابة",
+  "price": 300,
+  "order": 20,
+  "colors": ["#E2C99A", "#1F6B45", "#CFEFB4"]
+}

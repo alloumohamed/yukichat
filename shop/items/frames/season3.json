@@ -1,0 +1,10 @@
+{
+  "id": "frame.season3",
+  "kind": "frame",
+  "name": "Third place",
+  "ar": "المركز الثالث",
+  "who": "season",
+  "order": 210,
+  "colors": ["#FFD9B8", "#C9753A", "#FFE8D2", "#8A4A1E"],
+  "fx": "spin"
+}

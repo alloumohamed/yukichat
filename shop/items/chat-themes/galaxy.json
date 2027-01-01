@@ -1,0 +1,9 @@
+{
+  "id": "theme.galaxy",
+  "kind": "theme",
+  "name": "Galaxy",
+  "ar": "مجرة",
+  "price": 700,
+  "order": 40,
+  "colors": ["#7A3DF0", "#2743B8"]
+}

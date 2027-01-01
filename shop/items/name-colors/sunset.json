@@ -1,0 +1,9 @@
+{
+  "id": "color.sunset",
+  "kind": "color",
+  "name": "Sunset",
+  "ar": "غروب",
+  "price": 500,
+  "order": 50,
+  "colors": ["#F0792B", "#E23D7F"]
+}

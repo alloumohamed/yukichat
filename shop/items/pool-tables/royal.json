@@ -1,0 +1,9 @@
+{
+  "id": "cloth.royal",
+  "kind": "cloth",
+  "name": "Black and gold",
+  "ar": "أسود وذهبي",
+  "price": 1500,
+  "order": 70,
+  "colors": ["#4A4E5C", "#9A7120"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "frame.neongreen",
+  "kind": "frame",
+  "name": "Neon green",
+  "ar": "نيون أخضر",
+  "price": 800,
+  "order": 90,
+  "colors": ["#3DFF8B", "#00C2A8", "#D8FF3D"],
+  "fx": "spin"
+}

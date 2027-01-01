@@ -1,0 +1,9 @@
+{
+  "id": "theme.peach",
+  "kind": "theme",
+  "name": "Peach",
+  "ar": "خوخي",
+  "price": 500,
+  "order": 20,
+  "colors": ["#F0703C", "#D9508C"]
+}

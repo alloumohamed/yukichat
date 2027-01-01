@@ -1,0 +1,12 @@
+{
+  "id": "cue.bolt",
+  "kind": "cue",
+  "name": "Electric",
+  "ar": "كهرباء",
+  "price": 1400,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#0E1630", "#103A7A", "#22E6FF"],
+  "fx": "diamonds"
+}

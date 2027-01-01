@@ -1,0 +1,10 @@
+{
+  "id": "frame.neonblue",
+  "kind": "frame",
+  "name": "Neon blue",
+  "ar": "نيون أزرق",
+  "price": 800,
+  "order": 70,
+  "colors": ["#00E5FF", "#2E6BFF", "#00E5FF"],
+  "fx": "spin"
+}

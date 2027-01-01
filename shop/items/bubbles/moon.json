@@ -1,0 +1,11 @@
+{
+  "id": "bubble.moon",
+  "kind": "bubble",
+  "name": "Dark moon",
+  "ar": "قمر مظلم",
+  "who": "team",
+  "price": 800,
+  "order": 150,
+  "colors": ["#08080C", "#23212C", "#E9E5F6"],
+  "art": "moon"
+}

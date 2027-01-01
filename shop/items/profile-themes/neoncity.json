@@ -1,0 +1,10 @@
+{
+  "id": "profile.neoncity",
+  "kind": "profile",
+  "name": "Neon city",
+  "ar": "مدينة النيون",
+  "price": 1200,
+  "order": 80,
+  "colors": ["#7A1FD1", "#12063A"],
+  "fx": "glow"
+}

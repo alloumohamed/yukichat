@@ -1,0 +1,10 @@
+{
+  "id": "profile.sakura",
+  "kind": "profile",
+  "name": "Sakura",
+  "ar": "ساكورا",
+  "price": 900,
+  "order": 20,
+  "colors": ["#C2568B", "#4A1B45"],
+  "fx": "petals"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "frame.fire",
+  "kind": "frame",
+  "name": "Fire",
+  "ar": "نار",
+  "price": 600,
+  "order": 30,
+  "colors": ["#FFD34D", "#FF7A2B", "#E2323D"]
+}

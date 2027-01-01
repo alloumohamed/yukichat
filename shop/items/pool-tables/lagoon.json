@@ -1,0 +1,9 @@
+{
+  "id": "cloth.lagoon",
+  "kind": "cloth",
+  "name": "Lagoon",
+  "ar": "بحيرة",
+  "price": 500,
+  "order": 30,
+  "colors": ["#17908F", "#123A40"]
+}

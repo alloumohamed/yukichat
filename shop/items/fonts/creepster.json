@@ -1,0 +1,11 @@
+{
+  "id": "font.creepster",
+  "kind": "font",
+  "name": "Spooky",
+  "ar": "مخيف",
+  "price": 500,
+  "order": 90,
+  "font": "creepster",
+  "file": "creepster.ttf",
+  "size": 110
+}

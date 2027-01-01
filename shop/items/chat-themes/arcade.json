@@ -1,0 +1,14 @@
+{
+  "id": "theme.arcade",
+  "kind": "theme",
+  "name": "Arcade",
+  "ar": "أركيد",
+  "price": 900,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#0E7FA6", "#5A2BD0"],
+  "layers": [
+    { "type": "grid", "colors": ["#22E6FF", "#9B5CFF"], "y": 12, "strength": 45, "speed": 2 }
+  ]
+}

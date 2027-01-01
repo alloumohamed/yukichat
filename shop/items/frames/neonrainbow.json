@@ -1,0 +1,10 @@
+{
+  "id": "frame.neonrainbow",
+  "kind": "frame",
+  "name": "Neon rainbow",
+  "ar": "نيون قوس قزح",
+  "price": 1500,
+  "order": 120,
+  "colors": ["#FF3D6E", "#FFC23D", "#3DFF8B", "#3DC8FF", "#B23DFF"],
+  "fx": "spin"
+}

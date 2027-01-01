@@ -1,0 +1,11 @@
+{
+  "id": "stickers.neon",
+  "kind": "stickers",
+  "name": "Neon signs",
+  "ar": "لافتات نيون",
+  "price": 1200,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "pictures": ["neon/heart.webp", "neon/cat.webp", "neon/star.webp", "neon/crown.webp", "neon/bolt.webp", "neon/planet.webp", "neon/butterfly.webp", "neon/flame.webp", "neon/paw.webp"]
+}

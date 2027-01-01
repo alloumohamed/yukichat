@@ -1,0 +1,9 @@
+{
+  "id": "dice.gold",
+  "kind": "dice",
+  "name": "Gold",
+  "ar": "ذهبي",
+  "price": 900,
+  "order": 20,
+  "colors": ["#E0A21E", "#FFFFFF"]
+}

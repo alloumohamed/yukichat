@@ -1,0 +1,9 @@
+{
+  "id": "board.candy",
+  "kind": "board",
+  "name": "Candy",
+  "ar": "حلوى",
+  "price": 600,
+  "order": 20,
+  "colors": ["#FFE3EF", "#E77FAE", "#8A5CFF"]
+}

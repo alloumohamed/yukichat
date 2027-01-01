@@ -1,0 +1,10 @@
+{
+  "id": "cue.neon",
+  "kind": "cue",
+  "name": "Neon",
+  "ar": "نيون",
+  "price": 1200,
+  "order": 90,
+  "colors": ["#14161F", "#14161F", "#2DF5C8"],
+  "fx": "rings"
+}

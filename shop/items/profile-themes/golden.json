@@ -1,0 +1,9 @@
+{
+  "id": "profile.golden",
+  "kind": "profile",
+  "name": "Golden hour",
+  "ar": "الساعة الذهبية",
+  "price": 700,
+  "order": 70,
+  "colors": ["#D9772B", "#5A2340"]
+}

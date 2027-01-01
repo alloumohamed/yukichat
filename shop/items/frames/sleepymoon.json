@@ -1,0 +1,10 @@
+{
+  "id": "frame.sleepymoon",
+  "kind": "frame",
+  "name": "Sleepy moon",
+  "ar": "قمر نعسان",
+  "who": "orange",
+  "order": 180,
+  "colors": ["#FFD27A", "#FF9A3D"],
+  "fx": "crescent"
+}

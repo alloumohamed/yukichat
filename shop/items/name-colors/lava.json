@@ -1,0 +1,13 @@
+{
+  "id": "color.lava",
+  "kind": "color",
+  "name": "Lava",
+  "ar": "حمم",
+  "price": 900,
+  "order": 220,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#F0372F", "#F0871E", "#F0372F"],
+  "glow": "#FF9A3D",
+  "fx": "flow"
+}

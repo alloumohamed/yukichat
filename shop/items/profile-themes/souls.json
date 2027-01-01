@@ -1,0 +1,11 @@
+{
+  "id": "profile.souls",
+  "kind": "profile",
+  "name": "Lost souls",
+  "ar": "أرواح تائهة",
+  "who": "team",
+  "price": 1500,
+  "order": 110,
+  "colors": ["#141220", "#030305"],
+  "fx": "souls"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "frame.heartbeat",
+  "kind": "frame",
+  "name": "Heartbeat",
+  "ar": "نبض",
+  "price": 1000,
+  "order": 110,
+  "colors": ["#FF3D6E", "#FF8FB0"],
+  "fx": "pulse"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "badge.flame",
+  "kind": "badge",
+  "name": "Flame",
+  "ar": "شعلة",
+  "price": 700,
+  "order": 50,
+  "in": "neon",
+  "new": "2027-03-01",
+  "picture": "neon/flame.webp",
+  "move": "pulse",
+  "speed": 4
+}

@@ -1,0 +1,9 @@
+{
+  "id": "cloth.green",
+  "kind": "cloth",
+  "name": "Classic green",
+  "ar": "أخضر كلاسيكي",
+  "price": 400,
+  "order": 10,
+  "colors": ["#1E9A5A", "#5A2E16"]
+}

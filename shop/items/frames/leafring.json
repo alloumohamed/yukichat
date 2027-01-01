@@ -1,0 +1,10 @@
+{
+  "id": "frame.leafring",
+  "kind": "frame",
+  "name": "Leaf ring",
+  "ar": "حلقة أوراق",
+  "who": "orange",
+  "order": 170,
+  "colors": ["#C2661E", "#FFC27A", "#2A130C"],
+  "fx": "maple"
+}

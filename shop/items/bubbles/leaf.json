@@ -1,0 +1,10 @@
+{
+  "id": "bubble.leaf",
+  "kind": "bubble",
+  "name": "Forest",
+  "ar": "غابة",
+  "price": 500,
+  "order": 60,
+  "colors": ["#1F8A50", "#14663F", "#B9EE9C"],
+  "art": "leaf"
+}

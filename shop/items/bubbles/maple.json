@@ -1,0 +1,10 @@
+{
+  "id": "bubble.maple",
+  "kind": "bubble",
+  "name": "Maple leaf",
+  "ar": "ورقة قيقب",
+  "who": "orange",
+  "order": 190,
+  "colors": ["#140B08", "#4A2410", "#FFC27A"],
+  "art": "maple"
+}

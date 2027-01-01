@@ -1,0 +1,10 @@
+{
+  "id": "cue.galaxy",
+  "kind": "cue",
+  "name": "Galaxy",
+  "ar": "مجرة",
+  "price": 1200,
+  "order": 80,
+  "colors": ["#3B2F7A", "#171040", "#D9C8FF"],
+  "fx": "stars"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bubble.blackcat",
+  "kind": "bubble",
+  "name": "Black cat",
+  "ar": "قطة سوداء",
+  "who": "team",
+  "price": 800,
+  "order": 110,
+  "colors": ["#08080C", "#23212C", "#E9E5F6"],
+  "art": "cat"
+}

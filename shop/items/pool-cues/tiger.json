@@ -1,0 +1,10 @@
+{
+  "id": "cue.tiger",
+  "kind": "cue",
+  "name": "Tiger",
+  "ar": "نمر",
+  "price": 800,
+  "order": 60,
+  "colors": ["#F6C36B", "#E07A16", "#2A1508"],
+  "fx": "stripes"
+}

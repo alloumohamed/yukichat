@@ -1,0 +1,11 @@
+{
+  "id": "font.audiowide",
+  "kind": "font",
+  "name": "Racer",
+  "ar": "سباق",
+  "price": 400,
+  "order": 60,
+  "font": "audiowide",
+  "file": "audiowide.ttf",
+  "size": 94
+}

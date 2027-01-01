@@ -1,0 +1,11 @@
+{
+  "id": "font.ruqaa",
+  "kind": "font",
+  "name": "Calligraphy",
+  "ar": "خط عربي",
+  "price": 500,
+  "order": 70,
+  "font": "ruqaa",
+  "file": "ruqaa.ttf",
+  "size": 110
+}

@@ -1,0 +1,13 @@
+{
+  "id": "badge.crown",
+  "kind": "badge",
+  "name": "Crown",
+  "ar": "تاج",
+  "price": 1500,
+  "order": 10,
+  "in": "neon",
+  "new": "2027-03-01",
+  "picture": "neon/crown.webp",
+  "move": "pulse",
+  "speed": 4
+}

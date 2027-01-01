@@ -1,0 +1,10 @@
+{
+  "id": "dot.soul",
+  "kind": "dot",
+  "name": "Soul",
+  "ar": "روح",
+  "who": "team",
+  "price": 600,
+  "order": 110,
+  "colors": ["#F1EDFF", "#7A6BC4"]
+}

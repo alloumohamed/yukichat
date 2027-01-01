@@ -1,0 +1,9 @@
+{
+  "id": "color.mint",
+  "kind": "color",
+  "name": "Mint",
+  "ar": "نعناعي",
+  "price": 200,
+  "order": 20,
+  "colors": ["#14A673"]
+}

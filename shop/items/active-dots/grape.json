@@ -1,0 +1,9 @@
+{
+  "id": "dot.grape",
+  "kind": "dot",
+  "name": "Grape",
+  "ar": "عنبي",
+  "price": 200,
+  "order": 30,
+  "colors": ["#A05CF0"]
+}

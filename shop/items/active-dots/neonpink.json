@@ -1,0 +1,11 @@
+{
+  "id": "dot.neonpink",
+  "kind": "dot",
+  "name": "Neon pink",
+  "ar": "نيون وردي",
+  "price": 400,
+  "order": 210,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#FF7AD8", "#FF1F8F"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "pack.soft",
+  "kind": "pack",
+  "name": "Soft 3D emoji",
+  "ar": "رموز ثلاثية الأبعاد ناعمة",
+  "price": 3000,
+  "order": 10,
+  "colors": ["#FFD84D", "#F08A24"],
+  "file": "soft-1.ttf"
+}

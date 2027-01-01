@@ -1,0 +1,10 @@
+{
+  "id": "theme.blackout",
+  "kind": "theme",
+  "name": "Blackout",
+  "ar": "ظلام دامس",
+  "who": "team",
+  "price": 1000,
+  "order": 70,
+  "colors": ["#4A4658", "#191721"]
+}

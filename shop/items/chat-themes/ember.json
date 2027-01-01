@@ -1,0 +1,9 @@
+{
+  "id": "theme.ember",
+  "kind": "theme",
+  "name": "Ember",
+  "ar": "جمر",
+  "price": 700,
+  "order": 60,
+  "colors": ["#D9480F", "#8A1C2B"]
+}

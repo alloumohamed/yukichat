@@ -1,0 +1,10 @@
+{
+  "id": "bubble.flower",
+  "kind": "bubble",
+  "name": "Blossom",
+  "ar": "أزهار",
+  "price": 500,
+  "order": 70,
+  "colors": ["#A44CC9", "#7F36A8", "#FFC8F0"],
+  "art": "flower"
+}

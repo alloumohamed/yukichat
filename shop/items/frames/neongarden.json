@@ -1,0 +1,14 @@
+{
+  "id": "frame.neongarden",
+  "kind": "frame",
+  "name": "Neon garden",
+  "ar": "حديقة نيون",
+  "price": 1400,
+  "order": 200,
+  "in": "neon",
+  "new": "2027-03-01",
+  "colors": ["#FF3DB8", "#22E6FF", "#3DFF8B"],
+  "picture": "frames/neon-garden.webp",
+  "move": "spin",
+  "speed": 1
+}

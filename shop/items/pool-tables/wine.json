@@ -1,0 +1,9 @@
+{
+  "id": "cloth.wine",
+  "kind": "cloth",
+  "name": "Red wine",
+  "ar": "خمري",
+  "price": 500,
+  "order": 20,
+  "colors": ["#96283C", "#2A1014"]
+}

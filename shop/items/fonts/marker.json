@@ -1,0 +1,10 @@
+{
+  "id": "font.marker",
+  "kind": "font",
+  "name": "Marker",
+  "ar": "قلم عريض",
+  "price": 400,
+  "order": 40,
+  "font": "marker",
+  "file": "marker.ttf"
+}
