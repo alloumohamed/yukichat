@@ -1,0 +1,34 @@
+{
+  "id": "bubble.demon-slayer-zenitsu",
+  "kind": "bubble",
+  "name": "Demon Slayer • Zenitsu",
+  "ar": "قاتل الشياطين • زينيتسو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 312,
+  "colors": [
+    "#65400D",
+    "#38212B"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#FFDA72",
+  "pattern": [
+    "demon-slayer/thunder.webp",
+    "demon-slayer/zenitsu-cry.webp",
+    "demon-slayer/chuntaro.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/zenitsu-peek.webp",
+  "corner": "demon-slayer/chuntaro.webp",
+  "border": {
+    "colors": [
+      "#FFEFA0",
+      "#FFBE30",
+      "#FF7D3F"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}

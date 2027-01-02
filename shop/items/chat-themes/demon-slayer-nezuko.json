@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-nezuko",
+  "kind": "theme",
+  "name": "Nezuko • Bamboo Lanterns",
+  "ar": "نيزوكو • فوانيس الخيزران",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 311,
+  "colors": [
+    "#AF3263",
+    "#752752"
+  ],
+  "background": "demon-slayer/nezuko-scene.webp",
+  "strength": 100
+}

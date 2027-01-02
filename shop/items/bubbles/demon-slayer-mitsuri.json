@@ -1,0 +1,34 @@
+{
+  "id": "bubble.demon-slayer-mitsuri",
+  "kind": "bubble",
+  "name": "Demon Slayer • Mitsuri",
+  "ar": "قاتل الشياطين • ميتسوري",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 317,
+  "colors": [
+    "#722852",
+    "#4E1D42"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#D1F2A4",
+  "pattern": [
+    "demon-slayer/dango.webp",
+    "demon-slayer/sakura.webp",
+    "demon-slayer/mitsuri-heart.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/mitsuri-peek.webp",
+  "corner": "demon-slayer/mitsuri-heart.webp",
+  "border": {
+    "colors": [
+      "#C3F469",
+      "#FFD3D1",
+      "#FF82C4"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}

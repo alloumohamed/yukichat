@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-mitsuri",
+  "kind": "theme",
+  "name": "Mitsuri • Sakura Path",
+  "ar": "ميتسوري • درب الساكورا",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 317,
+  "colors": [
+    "#AB376A",
+    "#802F63"
+  ],
+  "background": "demon-slayer/mitsuri-scene.webp",
+  "strength": 100
+}

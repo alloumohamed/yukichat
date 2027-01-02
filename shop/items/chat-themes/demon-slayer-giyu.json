@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-giyu",
+  "kind": "theme",
+  "name": "Giyu • Still Waters",
+  "ar": "غيو • مياه ساكنة",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 316,
+  "colors": [
+    "#145B97",
+    "#24346E"
+  ],
+  "background": "demon-slayer/giyu-scene.webp",
+  "strength": 100
+}

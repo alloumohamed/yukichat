@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-rengoku",
+  "kind": "theme",
+  "name": "Rengoku • Flame Train",
+  "ar": "رينغوكو • قطار اللهب",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 314,
+  "colors": [
+    "#B63916",
+    "#831930"
+  ],
+  "background": "demon-slayer/rengoku-scene.webp",
+  "strength": 100
+}

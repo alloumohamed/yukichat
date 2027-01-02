@@ -1,0 +1,34 @@
+{
+  "id": "bubble.demon-slayer-nezuko",
+  "kind": "bubble",
+  "name": "Demon Slayer • Nezuko",
+  "ar": "قاتل الشياطين • نيزوكو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 311,
+  "colors": [
+    "#602344",
+    "#321837"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#FFD1DA",
+  "pattern": [
+    "demon-slayer/bamboo.webp",
+    "demon-slayer/nezuko.webp",
+    "demon-slayer/sakura.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/nezuko-peek.webp",
+  "corner": "demon-slayer/nezuko-love.webp",
+  "border": {
+    "colors": [
+      "#FFD3D9",
+      "#FF6C9D",
+      "#BAEB94"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "bubble.demon-slayer-giyu",
+  "kind": "bubble",
+  "name": "Demon Slayer • Giyu",
+  "ar": "قاتل الشياطين • غيو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 316,
+  "colors": [
+    "#0A406B",
+    "#151D42"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#A3E9FF",
+  "pattern": [
+    "demon-slayer/wave.webp",
+    "demon-slayer/giyu-sweat.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/giyu-peek.webp",
+  "corner": "demon-slayer/giyu-sweat.webp",
+  "border": {
+    "colors": [
+      "#93EDFF",
+      "#429DFF",
+      "#9D9BFF"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}

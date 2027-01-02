@@ -1,0 +1,33 @@
+{
+  "id": "bubble.demon-slayer-rengoku",
+  "kind": "bubble",
+  "name": "Demon Slayer • Rengoku",
+  "ar": "قاتل الشياطين • رينغوكو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 314,
+  "colors": [
+    "#742716",
+    "#3A1024"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#FFDB78",
+  "pattern": [
+    "demon-slayer/flame-guard.webp",
+    "demon-slayer/rengoku-bento.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/rengoku-peek.webp",
+  "corner": "demon-slayer/rengoku-bento.webp",
+  "border": {
+    "colors": [
+      "#FFEB75",
+      "#FF9327",
+      "#FF3F45"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}

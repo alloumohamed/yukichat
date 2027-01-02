@@ -1,0 +1,33 @@
+{
+  "id": "bubble.demon-slayer-shinobu",
+  "kind": "bubble",
+  "name": "Demon Slayer • Shinobu",
+  "ar": "قاتل الشياطين • شينوبو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 315,
+  "colors": [
+    "#43275F",
+    "#191E43"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#AFECFF",
+  "pattern": [
+    "demon-slayer/butterfly.webp",
+    "demon-slayer/shinobu-shh.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/shinobu-peek.webp",
+  "corner": "demon-slayer/shinobu-shh.webp",
+  "border": {
+    "colors": [
+      "#9EF8E8",
+      "#BA93FF",
+      "#FFABD9"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-zenitsu",
+  "kind": "theme",
+  "name": "Zenitsu • Distant Thunder",
+  "ar": "زينيتسو • رعد بعيد",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 312,
+  "colors": [
+    "#975112",
+    "#6E371B"
+  ],
+  "background": "demon-slayer/zenitsu-scene.webp",
+  "strength": 100
+}

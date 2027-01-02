@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-inosuke",
+  "kind": "theme",
+  "name": "Inosuke • Wild Falls",
+  "ar": "إينوسكي • شلالات الغابة",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 313,
+  "colors": [
+    "#216574",
+    "#21435F"
+  ],
+  "background": "demon-slayer/inosuke-scene.webp",
+  "strength": 100
+}

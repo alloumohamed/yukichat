@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-tanjiro",
+  "kind": "theme",
+  "name": "Tanjiro • Moonlit River",
+  "ar": "تانجيرو • نهر تحت ضوء القمر",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "colors": [
+    "#086D64",
+    "#15435C"
+  ],
+  "background": "demon-slayer/tanjiro-scene.webp",
+  "strength": 100
+}

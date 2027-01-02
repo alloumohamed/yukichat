@@ -1,0 +1,16 @@
+{
+  "id": "theme.demon-slayer-shinobu",
+  "kind": "theme",
+  "name": "Shinobu • Wisteria Night",
+  "ar": "شينوبو • ليلة الوستيريا",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 315,
+  "colors": [
+    "#7047A8",
+    "#432778"
+  ],
+  "background": "demon-slayer/shinobu-scene.webp",
+  "strength": 100
+}

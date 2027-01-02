@@ -1,0 +1,33 @@
+{
+  "id": "bubble.demon-slayer-inosuke",
+  "kind": "bubble",
+  "name": "Demon Slayer • Inosuke",
+  "ar": "قاتل الشياطين • إينوسكي",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 313,
+  "colors": [
+    "#204846",
+    "#202B3C"
+  ],
+  "text": "#FFFFFF",
+  "voice": "#B5F3FF",
+  "pattern": [
+    "demon-slayer/twin-blades.webp",
+    "demon-slayer/inosuke-victory.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/inosuke-peek.webp",
+  "corner": "demon-slayer/inosuke-angry.webp",
+  "border": {
+    "colors": [
+      "#AFF7DD",
+      "#7FCEFF",
+      "#FFB299"
+    ],
+    "neon": true,
+    "width": 1.2
+  }
+}
