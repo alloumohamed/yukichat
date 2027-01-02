@@ -13,7 +13,7 @@
   "pattern": ["gojo/badge.webp", "gojo/pattern.webp", "gojo/shades.webp"],
   "strength": 18,
   "size": 22,
-  "top": "gojo/peek-v2.webp",
+  "character": "gojo/peek-v2.webp",
   "corner": "gojo/wink.webp",
   "border": { "colors": ["#51DFFF", "#698FFF", "#BE87FF"], "neon": true, "width": 1.2 }
 }
