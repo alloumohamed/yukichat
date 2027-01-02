@@ -1,5 +1,5 @@
 {
-  "id": "frame.gojo-v2",
+  "id": "frame.gojo-v3",
   "kind": "frame",
   "name": "Gojo • Six Eyes",
   "ar": "غوجو • العيون الست",
@@ -7,6 +7,6 @@
   "who": "team",
   "free": true,
   "order": 300,
-  "colors": ["#51DFFF", "#525BFF", "#BA76FF"],
-  "picture": "gojo/frame-v2.webp"
+  "colors": ["#0A1738", "#0878E9", "#56E8FF", "#EAF9FF"],
+  "picture": "gojo/six-eyes-v3.webp"
 }
