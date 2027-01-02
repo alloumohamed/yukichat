@@ -1,0 +1,24 @@
+{
+  "id": "stickers.hunter",
+  "kind": "stickers",
+  "name": "Demon Hunter Reactions",
+  "ar": "ردود فعل صائد الشياطين",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "pictures": [
+    "hunter/peace.webp",
+    "hunter/ready.webp",
+    "hunter/laugh.webp",
+    "hunter/love.webp",
+    "hunter/shock.webp",
+    "hunter/cry.webp",
+    "hunter/angry.webp",
+    "hunter/sleep.webp",
+    "hunter/eat.webp",
+    "hunter/mask.webp",
+    "hunter/blade.webp",
+    "hunter/oni.webp"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "badge.hunter",
+  "kind": "badge",
+  "name": "Demon Hunter",
+  "ar": "صائد الشياطين",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "picture": "hunter/badge.webp"
+}
