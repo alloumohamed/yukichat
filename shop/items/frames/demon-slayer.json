@@ -1,0 +1,12 @@
+{
+  "id": "frame.demon-slayer",
+  "kind": "frame",
+  "name": "Demon Slayer • Water & Sun",
+  "ar": "قاتل الشياطين • الماء والشمس",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "colors": ["#10C99D", "#0A3034", "#189CE4", "#FF5627", "#FFCD61"],
+  "picture": "demon-slayer/water-sun.webp"
+}

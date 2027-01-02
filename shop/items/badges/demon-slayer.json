@@ -1,0 +1,11 @@
+{
+  "id": "badge.demon-slayer",
+  "kind": "badge",
+  "name": "Demon Slayer • Tanjiro",
+  "ar": "قاتل الشياطين • تانجيرو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "picture": "demon-slayer/tanjiro.webp"
+}

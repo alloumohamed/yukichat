@@ -1,0 +1,23 @@
+{
+  "id": "bubble.demon-slayer",
+  "kind": "bubble",
+  "name": "Demon Slayer • Tanjiro & Nezuko",
+  "ar": "قاتل الشياطين • تانجيرو ونيزوكو",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "colors": ["#083F3B", "#122533", "#39172B"],
+  "text": "#FBFFFD",
+  "voice": "#88F7DE",
+  "pattern": [
+    "demon-slayer/fox-mask.webp",
+    "demon-slayer/tanjiro.webp",
+    "demon-slayer/nezuko.webp"
+  ],
+  "strength": 16,
+  "size": 22,
+  "character": "demon-slayer/tanjiro-peek.webp",
+  "corner": "demon-slayer/nezuko.webp",
+  "border": { "colors": ["#41F5C5", "#4CCBEF", "#FF8271"], "neon": true, "width": 1.2 }
+}

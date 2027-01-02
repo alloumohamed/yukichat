@@ -1,0 +1,24 @@
+{
+  "id": "stickers.demon-slayer",
+  "kind": "stickers",
+  "name": "Demon Slayer Reactions",
+  "ar": "ردود فعل قاتل الشياطين",
+  "test": true,
+  "who": "team",
+  "free": true,
+  "order": 310,
+  "pictures": [
+    "demon-slayer/tanjiro-wave.webp",
+    "demon-slayer/nezuko-love.webp",
+    "demon-slayer/zenitsu-shock.webp",
+    "demon-slayer/inosuke-victory.webp",
+    "demon-slayer/tanjiro-laugh.webp",
+    "demon-slayer/nezuko-sleep.webp",
+    "demon-slayer/zenitsu-cry.webp",
+    "demon-slayer/inosuke-angry.webp",
+    "demon-slayer/rengoku-bento.webp",
+    "demon-slayer/shinobu-shh.webp",
+    "demon-slayer/giyu-sweat.webp",
+    "demon-slayer/mitsuri-heart.webp"
+  ]
+}
