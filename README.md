@@ -4,6 +4,8 @@ A chat app for Android with groups, channels, posts, stories and your own bots.
 
 **Get the app:** download the newest `Yuki@….apk` from the list of files above and open it on your phone (Android 8 or newer). After that, the app offers new versions by itself.
 
+**Add things to the shop** (bubbles, frames, stickers, game looks): see the [shop guide](shop/README.md). Making them with an AI? Give it [shop/AI.md](shop/AI.md).
+
 # How to create a bot
 
 A bot is a small program you write. It can answer messages, show buttons, send photos and look after groups. It works like a Telegram bot.
